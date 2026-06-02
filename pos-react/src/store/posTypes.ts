@@ -59,6 +59,7 @@ export type ERPRecord = {
   category: string;
   vendor: string;
   article: string;
+  variant: string;
   qty: string; // blueprint stores as string-ish
   amount: string;
   method: string;

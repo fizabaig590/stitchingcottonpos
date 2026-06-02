@@ -24,8 +24,8 @@ const bulkOptions: Record<
     source: 'Bulk Sales',
     recordType: 'Sale',
     csv:
-      'Date,Category,Customer,Article,Qty,Amount,Method,Status,Details\n' +
-      '2026-05-30,Ladies,Customer,Lawn A101,1,2500,Cash,Completed,Sale detail',
+      'Date,Category,Customer,Article,Variant,Qty,Amount,Method,Status,Details\n' +
+      '2026-05-30,Ladies,Customer,Lawn A101,Printed,1,2500,Cash,Completed,Sale detail',
   },
   stock: {
     title: 'Bulk Stock',
@@ -34,8 +34,8 @@ const bulkOptions: Record<
     source: 'Bulk Stock',
     recordType: 'Purchase',
     csv:
-      'Date,Category,Vendor,Article,Qty,Cost,Method,Status,Details\n' +
-      '2026-05-30,Ladies,Vendor,Lawn A101,12,18000,Cash,In Stock,Opening stock',
+      'Date,Category,Vendor,Article,Variant,Qty,Cost,Method,Status,Details\n' +
+      '2026-05-30,Ladies,Vendor,Lawn A101,Printed,12,18000,Cash,In Stock,Opening stock',
   },
 };
 
@@ -100,11 +100,12 @@ export function BulkPage() {
         category: r[1] || '',
         vendor: r[2] || '',
         article: r[3] || '',
-        qty: r[4] || '',
-        amount: r[5] || '',
-        method: r[6] || '',
-        status: r[7] || '',
-        details: r[8] || '',
+        variant: r[4] || '',
+        qty: r[5] || '',
+        amount: r[6] || '',
+        method: r[7] || '',
+        status: r[8] || '',
+        details: r[9] || '',
         source: option.source,
       };
       addRecord(record);
@@ -194,6 +195,7 @@ function BulkOutputTable({ rows }: { rows: UploadedRow[] }) {
             <th>Category</th>
             <th>Vendor/Customer</th>
             <th>Article</th>
+            <th>Variant</th>
             <th>Qty</th>
             <th>Amount</th>
             <th>Method</th>
@@ -210,6 +212,7 @@ function BulkOutputTable({ rows }: { rows: UploadedRow[] }) {
               <td>{r.category}</td>
               <td>{r.vendor}</td>
               <td>{r.article}</td>
+              <td>{r.variant}</td>
               <td>{r.qty}</td>
               <td>{r.amount}</td>
               <td>{r.method}</td>

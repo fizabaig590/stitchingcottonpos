@@ -8,6 +8,7 @@ const header = [
   'Category',
   'Vendor/Customer',
   'Article',
+  'Variant',
   'Qty',
   'Amount',
   'Method',
@@ -51,6 +52,7 @@ export function RecordsTable({ rows }: { rows: ERPRecord[] }) {
       'category',
       'vendor',
       'article',
+      'variant',
       'qty',
       'amount',
       'method',
@@ -89,6 +91,7 @@ export function RecordsTable({ rows }: { rows: ERPRecord[] }) {
               <td>{isEditing ? <input value={row.category} onChange={(e) => setDraftField('category', e.target.value)} /> : r.category}</td>
               <td>{isEditing ? <input value={row.vendor} onChange={(e) => setDraftField('vendor', e.target.value)} /> : r.vendor}</td>
               <td>{isEditing ? <input value={row.article} onChange={(e) => setDraftField('article', e.target.value)} /> : r.article}</td>
+              <td>{isEditing ? <input value={row.variant || ''} onChange={(e) => setDraftField('variant', e.target.value)} /> : r.variant}</td>
               <td>{isEditing ? <input value={row.qty} onChange={(e) => setDraftField('qty', e.target.value)} /> : r.qty}</td>
               <td>
                 {isEditing ? (

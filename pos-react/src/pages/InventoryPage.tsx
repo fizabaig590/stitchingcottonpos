@@ -10,14 +10,17 @@ export function InventoryPage() {
   const invRows = React.useMemo(() => {
     const map = new Map<
       string,
-      { article: string; category: string; vendor: string; purchaseQty: number; saleQty: number; stockQty: number; purchaseAmount: number; saleAmount: number }
+      { article: string; variant: string; category: string; vendor: string; purchaseQty: number; saleQty: number; stockQty: number; purchaseAmount: number; saleAmount: number }
     >();
 
     records.forEach((r) => {
       const article = String(r.article || '').trim() || 'No Article';
-      if (!map.has(article)) {
-        map.set(article, {
+      const variant = String(r.variant || '').trim();
+      const key = `${article}__${variant}`;
+      if (!map.has(key)) {
+        map.set(key, {
           article,
+          variant,
           category: r.category || '',
           vendor: r.vendor || '',
           purchaseQty: 0,
@@ -27,7 +30,7 @@ export function InventoryPage() {
           saleAmount: 0,
         });
       }
-      const x = map.get(article)!;
+      const x = map.get(key)!;
       if (r.type === 'Purchase') {
         x.purchaseQty += Number(r.qty) || 0;
         x.purchaseAmount += Number(r.amount) || 0;
@@ -86,6 +89,7 @@ export function InventoryPage() {
             <thead>
               <tr>
                 <th>Article</th>
+                <th>Variant</th>
                 <th>Category</th>
                 <th>Vendor</th>
                 <th>Purchase Qty</th>
@@ -97,8 +101,9 @@ export function InventoryPage() {
             </thead>
             <tbody>
               {invRows.list.map((x) => (
-                <tr key={x.article}>
+                <tr key={`${x.article}-${x.variant}`}>
                   <td>{x.article}</td>
+                  <td>{x.variant}</td>
                   <td>{x.category}</td>
                   <td>{x.vendor}</td>
                   <td>{x.purchaseQty}</td>

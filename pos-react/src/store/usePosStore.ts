@@ -53,7 +53,11 @@ export type PosStore = PosState & {
   updateMasterField: (id: string, key: keyof Master, value: unknown) => void;
 
   addRecord: (
-    r: Omit<ERPRecord, 'id' | 'source'> & { id?: string; source?: string }
+    r: Omit<ERPRecord, 'id' | 'source' | 'variant'> & {
+      id?: string;
+      source?: string;
+      variant?: string;
+    }
   ) => void;
   updateRecordField: (id: string, key: keyof ERPRecord, value: unknown) => void;
   removeRecord: (id: string) => void;
@@ -405,6 +409,7 @@ export const usePosStore = create<PosStore>((set, get) => {
         category: r.category,
         vendor: r.vendor,
         article: r.article,
+        variant: r.variant || '',
         qty: String(r.qty ?? ''),
         amount: String(r.amount ?? ''),
         method: r.method,

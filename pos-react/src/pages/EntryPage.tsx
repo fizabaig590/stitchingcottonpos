@@ -8,6 +8,7 @@ type FormKey =
   | 'category'
   | 'vendor'
   | 'article'
+  | 'variant'
   | 'qty'
   | 'amount'
   | 'method'
@@ -30,7 +31,7 @@ const entrySections: EntrySection[] = [
     saveLabel: 'Sale Sheet',
     recordType: 'Sale',
     source: 'Manual',
-    fields: ['date', 'category', 'vendor', 'article', 'qty', 'amount', 'method', 'status', 'details'],
+    fields: ['date', 'category', 'vendor', 'article', 'variant', 'qty', 'amount', 'method', 'status', 'details'],
   },
   {
     id: 'purchase',
@@ -38,7 +39,7 @@ const entrySections: EntrySection[] = [
     saveLabel: 'Purchases',
     recordType: 'Purchase',
     source: 'Manual',
-    fields: ['date', 'category', 'vendor', 'article', 'qty', 'amount', 'method', 'status', 'details'],
+    fields: ['date', 'category', 'vendor', 'article', 'variant', 'qty', 'amount', 'method', 'status', 'details'],
   },
   {
     id: 'preparing',
@@ -46,7 +47,7 @@ const entrySections: EntrySection[] = [
     saveLabel: 'Preparing',
     recordType: 'Preparing',
     source: 'Manual',
-    fields: ['date', 'category', 'vendor', 'article', 'qty', 'amount', 'status', 'details'],
+    fields: ['date', 'category', 'vendor', 'article', 'variant', 'qty', 'amount', 'status', 'details'],
   },
   {
     id: 'expense',
@@ -86,7 +87,7 @@ const entrySections: EntrySection[] = [
     saveLabel: 'Inventory',
     recordType: 'Purchase',
     source: 'Manual Inventory',
-    fields: ['date', 'category', 'vendor', 'article', 'qty', 'amount', 'status', 'details'],
+    fields: ['date', 'category', 'vendor', 'article', 'variant', 'qty', 'amount', 'status', 'details'],
   },
   {
     id: 'invoice',
@@ -94,7 +95,7 @@ const entrySections: EntrySection[] = [
     saveLabel: 'Invoice Record',
     recordType: 'Invoice',
     source: 'Manual Invoice',
-    fields: ['date', 'vendor', 'article', 'qty', 'amount', 'status', 'details'],
+    fields: ['date', 'vendor', 'article', 'variant', 'qty', 'amount', 'status', 'details'],
   },
 ];
 
@@ -103,6 +104,7 @@ const fieldLabels: Record<FormKey, string> = {
   category: 'Category',
   vendor: 'Vendor / Customer',
   article: 'Article',
+  variant: 'Variant',
   qty: 'Qty',
   amount: 'Amount',
   method: 'Method',
@@ -117,6 +119,7 @@ export function EntryPage() {
   const methods = React.useMemo(() => byMasterType(masters, 'Method'), [masters]);
   const statuses = React.useMemo(() => byMasterType(masters, 'Status'), [masters]);
   const articles = React.useMemo(() => byMasterType(masters, 'Article'), [masters]);
+  const variants = React.useMemo(() => byMasterType(masters, 'Variant'), [masters]);
   const vendors = React.useMemo(() => byMasterType(masters, 'Vendor'), [masters]);
   const [sectionId, setSectionId] = React.useState(entrySections[0].id);
   const section = React.useMemo(
@@ -129,6 +132,7 @@ export function EntryPage() {
     category: categories[0] || 'Ladies',
     vendor: '',
     article: '',
+    variant: '',
     qty: '',
     amount: '',
     method: methods[0] || 'Cash',
@@ -138,7 +142,7 @@ export function EntryPage() {
   const [msg, setMsg] = React.useState('');
 
   const setField = (key: keyof typeof form, value: string) => setForm((f) => ({ ...f, [key]: value }));
-  const clear = () => setForm((f) => ({ ...f, date: new Date().toISOString().slice(0, 10), vendor: '', article: '', qty: '', amount: '', details: '' }));
+  const clear = () => setForm((f) => ({ ...f, date: new Date().toISOString().slice(0, 10), vendor: '', article: '', variant: '', qty: '', amount: '', details: '' }));
   const changeSection = (value: string) => {
     setSectionId(value);
     setForm((f) => ({
@@ -146,6 +150,7 @@ export function EntryPage() {
       date: new Date().toISOString().slice(0, 10),
       vendor: '',
       article: '',
+      variant: '',
       qty: '',
       amount: '',
       details: '',
@@ -153,7 +158,7 @@ export function EntryPage() {
     setMsg('');
   };
   const save = () => {
-    if (!form.amount && !form.vendor && !form.article && !form.details) {
+    if (!form.amount && !form.vendor && !form.article && !form.variant && !form.details) {
       setMsg('Fill fields.');
       return;
     }
@@ -190,6 +195,14 @@ export function EntryPage() {
         <>
           <input value={form.article} onChange={(e) => setField('article', e.target.value)} list="articleList" />
           <datalist id="articleList">{articles.map((a) => <option key={a} value={a} />)}</datalist>
+        </>
+      );
+    }
+    if (field === 'variant') {
+      return (
+        <>
+          <input value={form.variant} onChange={(e) => setField('variant', e.target.value)} list="variantList" />
+          <datalist id="variantList">{variants.map((v) => <option key={v} value={v} />)}</datalist>
         </>
       );
     }
