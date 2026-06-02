@@ -9,6 +9,7 @@ export const recordTypes = [
   'Payment',
   'Receivable',
   'Payable',
+  'Invoice',
 ];
 
 export const assignablePages = [

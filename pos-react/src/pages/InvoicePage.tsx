@@ -6,6 +6,7 @@ type AnyRecord = { type: string; vendor?: string; article?: string; qty?: string
 function invoiceLabel(r: AnyRecord | null) {
 
   if (!r) return 'Invoice';
+  if (r.type === 'Invoice') return 'Invoice Record';
   if (r.type === 'Purchase') return 'Purchase Invoice';
   if (r.type === 'Sale') return 'Sale Invoice';
   if (r.type === 'Payable' || r.type === 'Payment') return 'Vendor Invoice';
@@ -14,7 +15,7 @@ function invoiceLabel(r: AnyRecord | null) {
 
 export function InvoicePage() {
   const records = usePosStore((s) => s.records);
-  const [invoiceType, setInvoiceType] = React.useState<'Sale' | 'Purchase' | 'Vendor' | ''>('Sale');
+  const [invoiceType, setInvoiceType] = React.useState<'Sale' | 'Purchase' | 'Vendor' | 'Invoice' | ''>('Sale');
   const [q, setQ] = React.useState('');
   const [selectedId, setSelectedId] = React.useState('');
   const [msg, setMsg] = React.useState('');
@@ -30,7 +31,7 @@ export function InvoicePage() {
   });
 
   const invoiceRecords = React.useMemo(() => {
-    const allowed = ['Sale', 'Purchase'];
+    const allowed = ['Sale', 'Purchase', 'Invoice'];
     return records.filter((r) => {
       if (invoiceType === 'Vendor') return r.vendor && ['Purchase', 'Payable', 'Payment'].includes(r.type);
       if (invoiceType === '') return (allowed.includes(r.type) || !!r.vendor);
@@ -99,12 +100,13 @@ export function InvoicePage() {
             <label>Invoice Type</label>
             <select
               value={invoiceType}
-              onChange={(e) => setInvoiceType(e.target.value as 'Sale' | 'Purchase' | 'Vendor' | '')}
+              onChange={(e) => setInvoiceType(e.target.value as 'Sale' | 'Purchase' | 'Vendor' | 'Invoice' | '')}
               id="invoiceTypeFilter"
             >
               <option value="Sale">Sale Invoice</option>
               <option value="Purchase">Purchase Invoice</option>
               <option value="Vendor">Vendor Invoice</option>
+              <option value="Invoice">Invoice Record</option>
               <option value="">All Invoices</option>
             </select>
           </div>
