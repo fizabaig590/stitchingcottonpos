@@ -77,6 +77,9 @@ label{display:block;font-size:13px;color:#334155;margin-bottom:5px}
 .table-wrap td input,.table-wrap td select{padding:8px;border-radius:8px;min-width:120px}
 .notice{background:#e7f1ee;border:1px solid #b7d4cc;color:#12312f;padding:14px;border-radius:14px;line-height:1.5}
 .entry-section-notice{margin-bottom:12px}
+.bulk-upload-grid{align-items:end;margin-top:12px}
+.bulk-action-btn{width:100%;margin:0}
+.bulk-count{display:inline-block;margin-top:4px}
 .table-wrap{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:14px;background:#fff}
 .records-table{width:100%;border-collapse:collapse;font-size:13px}
 .records-table th{position:sticky;top:0;background:#e7f1ee;color:#12312f;padding:11px;text-align:left;white-space:nowrap;z-index:2}
