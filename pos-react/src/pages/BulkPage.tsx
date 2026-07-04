@@ -13,7 +13,7 @@ const bulkOptions: Record<
     buttonLabel: string;
     fileName: string;
     source: string;
-    recordType: 'Sale' | 'Purchase';
+    recordType: 'Sale' | 'Inventory';
     csv: string;
   }
 > = {
@@ -32,7 +32,7 @@ const bulkOptions: Record<
     buttonLabel: 'Download Stock Template',
     fileName: 'bulk_stock_template.csv',
     source: 'Bulk Stock',
-    recordType: 'Purchase',
+    recordType: 'Inventory',
     csv:
       'Date,Category,Vendor,Article,Variant,Qty,Cost,Method,Status,Details\n' +
       '2026-05-30,Ladies,Vendor,Lawn A101,Printed,12,18000,Cash,In Stock,Opening stock',
@@ -66,6 +66,7 @@ const parseCSV = (txt: string) => {
 
 export function BulkPage() {
   const addRecord = usePosStore((s) => s.addRecord);
+  const updateRecordField = usePosStore((s) => s.updateRecordField);
   const records = usePosStore((s) => s.records);
   const [mode, setMode] = useState<BulkMode>('sales');
   const [msg, setMsg] = useState('');
@@ -91,6 +92,66 @@ export function BulkPage() {
     const rows = parseCSV(txt);
     const dataRows = rows.slice(1);
     const nextRows: UploadedRow[] = [];
+
+    if (mode === 'stock') {
+      const stockByKey = new Map<string, UploadedRow>();
+
+      dataRows.forEach((r) => {
+        if (!r.some((cell) => String(cell || '').trim())) return;
+        const record: UploadedRow = {
+          date: r[0] || '',
+          type: option.recordType,
+          category: r[1] || '',
+          vendor: r[2] || '',
+          article: r[3] || '',
+          variant: r[4] || '',
+          qty: r[5] || '',
+          amount: r[6] || '',
+          method: r[7] || '',
+          status: r[8] || '',
+          details: r[9] || '',
+          source: option.source,
+        };
+        const key = `${record.article.trim().toLowerCase()}__${record.variant.trim().toLowerCase()}`;
+        const existing = stockByKey.get(key);
+        if (existing) {
+          existing.qty = String((Number(existing.qty) || 0) + (Number(record.qty) || 0));
+          existing.amount = String((Number(existing.amount) || 0) + (Number(record.amount) || 0));
+          existing.details = [existing.details, record.details].filter(Boolean).join(' | ');
+        } else {
+          stockByKey.set(key, record);
+        }
+      });
+
+      const existingStock = new Map(
+        records
+          .filter((r) => r.source === 'Manual Inventory' || r.source === 'Bulk Stock')
+          .map((r) => [`${String(r.article || '').trim().toLowerCase()}__${String(r.variant || '').trim().toLowerCase()}`, r])
+      );
+
+      stockByKey.forEach((record, key) => {
+        const existing = existingStock.get(key);
+        if (existing) {
+          updateRecordField(existing.id, 'qty', String((Number(existing.qty) || 0) + (Number(record.qty) || 0)));
+          updateRecordField(existing.id, 'amount', String((Number(existing.amount) || 0) + (Number(record.amount) || 0)));
+          updateRecordField(existing.id, 'date', record.date || existing.date);
+          updateRecordField(existing.id, 'category', record.category || existing.category);
+          updateRecordField(existing.id, 'vendor', record.vendor || existing.vendor);
+          updateRecordField(existing.id, 'method', record.method || existing.method);
+          updateRecordField(existing.id, 'status', record.status || existing.status);
+          updateRecordField(existing.id, 'details', [existing.details, record.details].filter(Boolean).join(' | '));
+          existing.qty = String((Number(existing.qty) || 0) + (Number(record.qty) || 0));
+          existing.amount = String((Number(existing.amount) || 0) + (Number(record.amount) || 0));
+        } else {
+          addRecord(record);
+        }
+        nextRows.push(record);
+      });
+
+      setUploadedRows(nextRows);
+      setMsg(`${nextRows.length} stock record(s) imported.`);
+      return;
+    }
 
     dataRows.forEach((r) => {
       if (!r.some((cell) => String(cell || '').trim())) return;

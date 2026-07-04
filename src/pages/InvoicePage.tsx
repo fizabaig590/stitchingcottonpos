@@ -1,11 +1,12 @@
 import React from 'react';
 import { usePosStore } from '../store/usePosStore';
 
-type AnyRecord = { type: string; vendor?: string; article?: string; qty?: string; amount?: string; date?: string; status?: string };
+type AnyRecord = { type: string; vendor?: string; article?: string; variant?: string; qty?: string; amount?: string; date?: string; status?: string };
 
 function invoiceLabel(r: AnyRecord | null) {
 
   if (!r) return 'Invoice';
+  if (r.type === 'Invoice') return 'Invoice Record';
   if (r.type === 'Purchase') return 'Purchase Invoice';
   if (r.type === 'Sale') return 'Sale Invoice';
   if (r.type === 'Payable' || r.type === 'Payment') return 'Vendor Invoice';
@@ -14,7 +15,7 @@ function invoiceLabel(r: AnyRecord | null) {
 
 export function InvoicePage() {
   const records = usePosStore((s) => s.records);
-  const [invoiceType, setInvoiceType] = React.useState<'Sale' | 'Purchase' | 'Vendor' | ''>('Sale');
+  const [invoiceType, setInvoiceType] = React.useState<'Sale' | 'Purchase' | 'Vendor' | 'Invoice' | ''>('Sale');
   const [q, setQ] = React.useState('');
   const [selectedId, setSelectedId] = React.useState('');
   const [msg, setMsg] = React.useState('');
@@ -25,12 +26,13 @@ export function InvoicePage() {
     customer: '',
     invoiceNo: 'INV-001',
     article: '',
+    variant: '',
     qty: '',
     amount: '',
   });
 
   const invoiceRecords = React.useMemo(() => {
-    const allowed = ['Sale', 'Purchase'];
+    const allowed = ['Sale', 'Purchase', 'Invoice'];
     return records.filter((r) => {
       if (invoiceType === 'Vendor') return r.vendor && ['Purchase', 'Payable', 'Payment'].includes(r.type);
       if (invoiceType === '') return (allowed.includes(r.type) || !!r.vendor);
@@ -59,6 +61,7 @@ export function InvoicePage() {
       customer: rec.vendor || '',
       invoiceNo: `${prefix}${String(Date.now()).slice(-6)}`,
       article: rec.article || '',
+      variant: rec.variant || '',
       qty: rec.qty || '',
       amount: rec.amount || '',
     }));
@@ -83,6 +86,7 @@ export function InvoicePage() {
       customer: '',
       invoiceNo: 'INV-001',
       article: '',
+      variant: '',
       qty: '',
       amount: '',
     }));
@@ -99,12 +103,13 @@ export function InvoicePage() {
             <label>Invoice Type</label>
             <select
               value={invoiceType}
-              onChange={(e) => setInvoiceType(e.target.value as 'Sale' | 'Purchase' | 'Vendor' | '')}
+              onChange={(e) => setInvoiceType(e.target.value as 'Sale' | 'Purchase' | 'Vendor' | 'Invoice' | '')}
               id="invoiceTypeFilter"
             >
               <option value="Sale">Sale Invoice</option>
               <option value="Purchase">Purchase Invoice</option>
               <option value="Vendor">Vendor Invoice</option>
+              <option value="Invoice">Invoice Record</option>
               <option value="">All Invoices</option>
             </select>
           </div>
@@ -124,7 +129,7 @@ export function InvoicePage() {
               <option value="">Select Invoice Record</option>
               {filtered.map((r) => (
                 <option key={r.id} value={r.id}>
-                  {invoiceLabel(r)} | {r.date || ''} | {r.vendor || 'Party'} | {r.article || 'Article'} | Qty: {r.qty || ''} | Amount: {r.amount || ''}
+                  {invoiceLabel(r)} | {r.date || ''} | {r.vendor || 'Party'} | {r.article || 'Article'} | {r.variant || 'Variant'} | Qty: {r.qty || ''} | Amount: {r.amount || ''}
                 </option>
               ))}
             </select>
@@ -152,6 +157,7 @@ export function InvoicePage() {
                 <th>Date</th>
                 <th>Party</th>
                 <th>Article</th>
+                <th>Variant</th>
                 <th>Qty</th>
                 <th>Amount</th>
                 <th>Status</th>
@@ -165,6 +171,7 @@ export function InvoicePage() {
                   <td>{r.date}</td>
                   <td>{r.vendor}</td>
                   <td>{r.article}</td>
+                  <td>{r.variant}</td>
                   <td>{r.qty}</td>
                   <td>{r.amount}</td>
                   <td>{r.status}</td>
@@ -208,6 +215,10 @@ export function InvoicePage() {
             <input id="invArticle" value={invoice.article} onChange={(e) => setInvoice({ ...invoice, article: e.target.value })} />
           </div>
           <div>
+            <label>Variant</label>
+            <input id="invVariant" value={invoice.variant} onChange={(e) => setInvoice({ ...invoice, variant: e.target.value })} />
+          </div>
+          <div>
             <label>Qty</label>
             <input id="invQty" type="number" value={invoice.qty} onChange={(e) => setInvoice({ ...invoice, qty: e.target.value })} />
           </div>
@@ -233,6 +244,7 @@ export function InvoicePage() {
           <thead>
             <tr>
               <th>Article</th>
+              <th>Variant</th>
               <th>Qty</th>
               <th>Amount</th>
             </tr>
@@ -240,6 +252,7 @@ export function InvoicePage() {
           <tbody>
             <tr>
               <td id="printInvArticle">{invoice.article}</td>
+              <td id="printInvVariant">{invoice.variant}</td>
               <td id="printInvQty">{invoice.qty}</td>
               <td id="printInvAmount">{invoice.amount}</td>
             </tr>

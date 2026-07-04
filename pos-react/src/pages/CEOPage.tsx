@@ -16,6 +16,7 @@ export function CEOPage() {
     .reduce((sum, r) => sum + Number(r.amount || 0), 0);
   const purchases = records
     .filter((r) => r.type === 'Purchase')
+    .filter((r) => r.source !== 'Manual Inventory' && r.source !== 'Bulk Stock')
     .reduce((sum, r) => sum + Number(r.amount || 0), 0);
   const expense = records
     .filter((r) => r.type === 'Expense')

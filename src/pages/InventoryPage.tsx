@@ -1,5 +1,6 @@
 import React from 'react';
 import { usePosStore } from '../store/usePosStore';
+import { RecordsTable } from '../components/tables/RecordsTable';
 
 
 export function InventoryPage() {
@@ -7,17 +8,29 @@ export function InventoryPage() {
   const refreshFromLocalStorage = usePosStore((s) => s.refreshFromLocalStorage);
   const [search, setSearch] = React.useState('');
 
+  const inventoryRecords = React.useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return records
+      .filter((r) => r.source === 'Manual Inventory' || r.source === 'Bulk Stock')
+      .filter((r) => (!q ? true : JSON.stringify(r).toLowerCase().includes(q)));
+  }, [records, search]);
+
   const invRows = React.useMemo(() => {
     const map = new Map<
       string,
-      { article: string; category: string; vendor: string; purchaseQty: number; saleQty: number; stockQty: number; purchaseAmount: number; saleAmount: number }
+      { article: string; variant: string; category: string; vendor: string; purchaseQty: number; saleQty: number; stockQty: number; purchaseAmount: number; saleAmount: number }
     >();
 
-    records.forEach((r) => {
+    records
+      .filter((r) => r.source === 'Manual Inventory' || r.source === 'Bulk Stock' || r.type === 'Sale')
+      .forEach((r) => {
       const article = String(r.article || '').trim() || 'No Article';
-      if (!map.has(article)) {
-        map.set(article, {
+      const variant = String(r.variant || '').trim();
+      const key = `${article}__${variant}`;
+      if (!map.has(key)) {
+        map.set(key, {
           article,
+          variant,
           category: r.category || '',
           vendor: r.vendor || '',
           purchaseQty: 0,
@@ -27,8 +40,8 @@ export function InventoryPage() {
           saleAmount: 0,
         });
       }
-      const x = map.get(article)!;
-      if (r.type === 'Purchase') {
+      const x = map.get(key)!;
+      if (r.source === 'Manual Inventory' || r.source === 'Bulk Stock') {
         x.purchaseQty += Number(r.qty) || 0;
         x.purchaseAmount += Number(r.amount) || 0;
       }
@@ -56,7 +69,7 @@ export function InventoryPage() {
 
       <div className="cards">
         <div className="card">
-          <div className="label">Purchase Qty</div>
+          <div className="label">Stock In</div>
           <div id="invPurchaseQtyTotal" className="value green">{Math.round(invRows.purchaseQtyTotal).toLocaleString()}</div>
         </div>
         <div className="card">
@@ -86,19 +99,21 @@ export function InventoryPage() {
             <thead>
               <tr>
                 <th>Article</th>
+                <th>Variant</th>
                 <th>Category</th>
                 <th>Vendor</th>
-                <th>Purchase Qty</th>
+                <th>Stock In</th>
                 <th>Sale Qty</th>
                 <th>Stock Qty</th>
-                <th>Purchase Amount</th>
+                <th>Stock In Amount</th>
                 <th>Sale Amount</th>
               </tr>
             </thead>
             <tbody>
               {invRows.list.map((x) => (
-                <tr key={x.article}>
+                <tr key={`${x.article}-${x.variant}`}>
                   <td>{x.article}</td>
+                  <td>{x.variant}</td>
                   <td>{x.category}</td>
                   <td>{x.vendor}</td>
                   <td>{x.purchaseQty}</td>
@@ -110,6 +125,13 @@ export function InventoryPage() {
               ))}
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <div className="panel">
+        <h2>Inventory Data</h2>
+        <div className="table-wrap">
+          <RecordsTable rows={inventoryRecords} />
         </div>
       </div>
     </div>

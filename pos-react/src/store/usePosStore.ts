@@ -373,11 +373,15 @@ export const usePosStore = create<PosStore>((set, get) => {
       const details = String(m.details || '');
       if (!type || !name) return;
 
-      const exists = get().masters.some(
-        (x) =>
-          String(x.type).toLowerCase() === type.toLowerCase() &&
-          String(x.name).toLowerCase() === name.toLowerCase()
-      );
+      const exists = get().masters.some((x) => {
+        const sameType = String(x.type).toLowerCase() === type.toLowerCase();
+        const sameName = String(x.name).toLowerCase() === name.toLowerCase();
+        if (!sameType || !sameName) return false;
+        if (type.toLowerCase() === 'article') {
+          return String(x.details || '').toLowerCase() === details.toLowerCase();
+        }
+        return true;
+      });
       if (exists) return;
 
       const id = m.id || `M${Date.now()}`;
@@ -420,7 +424,7 @@ export const usePosStore = create<PosStore>((set, get) => {
 
       const records: ERPRecord[] = [...get().records, base];
 
-      if (base.type === 'Purchase') {
+      if (base.type === 'Purchase' && base.source !== 'Manual Inventory' && base.source !== 'Bulk Stock') {
         records.push({
           ...base,
           id: `R${Date.now()}P`,
@@ -454,6 +458,26 @@ export const usePosStore = create<PosStore>((set, get) => {
           type: 'Payment',
           details: `Expense payment: ${base.details}`,
           source: 'Auto Expense',
+        });
+      }
+
+      if (base.type === 'Costing') {
+        records.push({
+          ...base,
+          id: `R${Date.now()}C`,
+          type: 'Payable',
+          details: `Costing payable: ${base.details}`,
+          source: 'Auto Costing',
+        });
+      }
+
+      if (base.type === 'Preparing') {
+        records.push({
+          ...base,
+          id: `R${Date.now()}PR`,
+          type: 'Payable',
+          details: `Preparing payable: ${base.details}`,
+          source: 'Auto Preparing',
         });
       }
 

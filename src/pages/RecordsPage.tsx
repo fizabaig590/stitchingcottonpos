@@ -8,6 +8,7 @@ type RecordLike = {
   category: string;
   vendor: string;
   article: string;
+  variant: string;
   qty: string;
   amount: string;
   method: string;
@@ -38,7 +39,7 @@ export function RecordsPage() {
   }, [records, type, q]);
 
   const exportCSV = () => {
-    const h = ['date', 'type', 'category', 'vendor', 'article', 'qty', 'amount', 'method', 'status', 'details', 'source'];
+    const h = ['date', 'type', 'category', 'vendor', 'article', 'variant', 'qty', 'amount', 'method', 'status', 'details', 'source'];
     const csv = [h]
       .concat(
         list.map((r) =>

@@ -19,6 +19,7 @@ export function PurchasesPage() {
     const q = search.trim().toLowerCase();
     return records
       .filter((r) => r.type === 'Purchase')
+      .filter((r) => r.source !== 'Manual Inventory' && r.source !== 'Bulk Stock')
       .filter((r) => (!cat ? true : r.category === cat))
       .filter((r) => (!q ? true : JSON.stringify(r).toLowerCase().includes(q)));
   }, [records, search, cat]);

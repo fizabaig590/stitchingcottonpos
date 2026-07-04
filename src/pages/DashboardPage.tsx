@@ -1,25 +1,52 @@
-
+import React from 'react';
 import { usePosStore } from '../store/usePosStore';
 import { RecordsTable } from '../components/tables/RecordsTable';
 
+type DashboardPeriod = 'all' | 'weekly' | 'monthly' | 'yearly';
+
+function isInPeriod(dateText: string, period: DashboardPeriod) {
+  if (period === 'all') return true;
+  const date = new Date(dateText);
+  if (Number.isNaN(date.getTime())) return false;
+
+  const now = new Date();
+  if (period === 'weekly') {
+    const start = new Date(now);
+    start.setHours(0, 0, 0, 0);
+    start.setDate(start.getDate() - 6);
+    return date >= start && date <= now;
+  }
+  if (period === 'monthly') {
+    return date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth();
+  }
+  return date.getFullYear() === now.getFullYear();
+}
+
 export function DashboardPage() {
   const records = usePosStore((s) => s.records);
+  const [period, setPeriod] = React.useState<DashboardPeriod>('all');
 
-  const recent = records.slice(-10).reverse();
+  const filteredRecords = React.useMemo(
+    () => records.filter((r) => isInPeriod(r.date, period)),
+    [records, period]
+  );
 
-  const sales = records
+  const recent = filteredRecords.slice(-10).reverse();
+
+  const sales = filteredRecords
     .filter((r) => r.type === 'Sale')
     .reduce((sum, r) => sum + Number(r.amount || 0), 0);
-  const purchases = records
+  const purchases = filteredRecords
     .filter((r) => r.type === 'Purchase')
+    .filter((r) => r.source !== 'Manual Inventory' && r.source !== 'Bulk Stock')
     .reduce((sum, r) => sum + Number(r.amount || 0), 0);
-  const expense = records
+  const expense = filteredRecords
     .filter((r) => r.type === 'Expense')
     .reduce((sum, r) => sum + Number(r.amount || 0), 0);
-  const receivable = records
+  const receivable = filteredRecords
     .filter((r) => r.type === 'Receivable')
     .reduce((sum, r) => sum + Number(r.amount || 0), 0);
-  const payable = records
+  const payable = filteredRecords
     .filter((r) => r.type === 'Payable')
     .reduce((sum, r) => sum + Number(r.amount || 0), 0);
 
@@ -27,6 +54,17 @@ export function DashboardPage() {
 
   return (
     <div className="page active">
+      <div className="panel">
+        <div className="toolbar">
+          <select value={period} onChange={(e) => setPeriod(e.target.value as DashboardPeriod)}>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
+            <option value="all">All Amount</option>
+          </select>
+        </div>
+      </div>
+
       <div className="cards">
         <div className="card">
           <div className="label">Sales</div>

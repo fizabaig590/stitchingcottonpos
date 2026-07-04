@@ -3,6 +3,7 @@ import { usePosStore } from '../store/usePosStore';
 import type { MasterType } from '../store/posTypes';
 
 const masterTypes = ['Vendor', 'Article', 'Category', 'Expense Category', 'Method', 'Status'];
+const variantOptions = ['X Small', 'Small', 'Medium', 'Large', 'X Large'];
 
 export function MastersPage() {
   const masters = usePosStore((s) => s.masters);
@@ -11,11 +12,11 @@ export function MastersPage() {
   const updateMasterField = usePosStore((s) => s.updateMasterField);
   const [type, setType] = React.useState<MasterType>('Category');
   const [name, setName] = React.useState('');
-  const [details, setDetails] = React.useState('');
   const [search, setSearch] = React.useState('');
   const [msg, setMsg] = React.useState('');
   const [editingId, setEditingId] = React.useState('');
-  const [draft, setDraft] = React.useState({ type: '', name: '', details: '' });
+  const [variant, setVariant] = React.useState('');
+  const [draft, setDraft] = React.useState({ type: '', name: '', variant: '' });
 
   const filtered = React.useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -28,15 +29,19 @@ export function MastersPage() {
       setMsg('Enter master name.');
       return;
     }
-    addMaster({ type, name: name.trim(), details });
+    if (type === 'Article' && !variant) {
+      setMsg('Select article variant.');
+      return;
+    }
+    addMaster({ type, name: name.trim(), details: type === 'Article' ? variant : '' });
     setName('');
-    setDetails('');
+    setVariant('');
     setMsg('Saved');
   };
 
   const startEdit = (m: { id: string; type: string; name: string; details: string }) => {
     setEditingId(m.id);
-    setDraft({ type: m.type, name: m.name, details: m.details });
+    setDraft({ type: m.type, name: m.name, variant: m.details || '' });
     setMsg('');
   };
 
@@ -46,17 +51,21 @@ export function MastersPage() {
       setMsg('Master name is required.');
       return;
     }
+    if (draft.type === 'Article' && !draft.variant) {
+      setMsg('Select article variant.');
+      return;
+    }
     updateMasterField(editingId, 'type', draft.type);
     updateMasterField(editingId, 'name', draft.name.trim());
-    updateMasterField(editingId, 'details', draft.details);
+    updateMasterField(editingId, 'details', draft.type === 'Article' ? draft.variant : '');
     setEditingId('');
-    setDraft({ type: '', name: '', details: '' });
+    setDraft({ type: '', name: '', variant: '' });
     setMsg('Master updated.');
   };
 
   const cancelEdit = () => {
     setEditingId('');
-    setDraft({ type: '', name: '', details: '' });
+    setDraft({ type: '', name: '', variant: '' });
   };
 
   return (
@@ -67,7 +76,14 @@ export function MastersPage() {
         <div className="grid">
           <div>
             <label>Master Type</label>
-            <select value={type} onChange={(e) => setType(e.target.value)}>
+            <select
+              value={type}
+              onChange={(e) => {
+                setType(e.target.value);
+                setName('');
+                setVariant('');
+              }}
+            >
               {masterTypes.map((t) => <option key={t}>{t}</option>)}
             </select>
           </div>
@@ -75,13 +91,18 @@ export function MastersPage() {
             <label>Name</label>
             <input value={name} onChange={(e) => setName(e.target.value)} />
           </div>
-          <div>
-            <label>Details</label>
-            <input value={details} onChange={(e) => setDetails(e.target.value)} />
-          </div>
+          {type === 'Article' ? (
+            <div>
+              <label>Variant</label>
+              <select value={variant} onChange={(e) => setVariant(e.target.value)}>
+                <option value="">Select Variant</option>
+                {variantOptions.map((v) => <option key={v}>{v}</option>)}
+              </select>
+            </div>
+          ) : null}
         </div>
         <button className="btn green-bg" type="button" onClick={onAdd}>Add Master Manually</button>
-        <button className="btn dark-bg" type="button" onClick={() => { setName(''); setDetails(''); }}>Clear</button>
+        <button className="btn dark-bg" type="button" onClick={() => { setName(''); setVariant(''); }}>Clear</button>
       </div>
 
       <div className="panel">
@@ -92,19 +113,26 @@ export function MastersPage() {
         </div>
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Type</th><th>Name</th><th>Details</th><th>Action</th></tr></thead>
+            <thead><tr><th>Type</th><th>Name</th><th>Variant</th><th>Action</th></tr></thead>
             <tbody>
               {filtered.map((m) => (
                 <tr key={m.id}>
                   {editingId === m.id ? (
                     <>
                       <td>
-                        <select value={draft.type} onChange={(e) => setDraft({ ...draft, type: e.target.value })}>
+                        <select value={draft.type} onChange={(e) => setDraft({ ...draft, type: e.target.value, variant: '' })}>
                           {masterTypes.map((t) => <option key={t}>{t}</option>)}
                         </select>
                       </td>
                       <td><input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} /></td>
-                      <td><input value={draft.details} onChange={(e) => setDraft({ ...draft, details: e.target.value })} /></td>
+                      <td>
+                        {draft.type === 'Article' ? (
+                          <select value={draft.variant} onChange={(e) => setDraft({ ...draft, variant: e.target.value })}>
+                            <option value="">Select Variant</option>
+                            {variantOptions.map((v) => <option key={v}>{v}</option>)}
+                          </select>
+                        ) : null}
+                      </td>
                       <td>
                         <div className="row-actions">
                           <button className="smallbtn" type="button" onClick={saveEdit}>Save</button>
@@ -116,7 +144,7 @@ export function MastersPage() {
                     <>
                       <td>{m.type}</td>
                       <td>{m.name}</td>
-                      <td>{m.details}</td>
+                      <td>{m.type === 'Article' ? m.details : ''}</td>
                       <td>
                         <div className="row-actions">
                           <button className="smallbtn" type="button" onClick={() => startEdit(m)}>Edit</button>

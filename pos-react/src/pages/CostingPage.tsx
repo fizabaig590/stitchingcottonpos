@@ -3,6 +3,8 @@ import { usePosStore } from '../store/usePosStore';
 import { RecordsTable } from '../components/tables/RecordsTable';
 import { byMasterType } from './pageHelpers';
 
+const variantOptions = ['X Small', 'Small', 'Medium', 'Large', 'X Large'];
+
 export function CostingPage() {
   const records = usePosStore((s) => s.records);
   const masters = usePosStore((s) => s.masters);
@@ -22,7 +24,6 @@ export function CostingPage() {
   const statuses = React.useMemo(() => byMasterType(masters, 'Status'), [masters]);
   const vendors = React.useMemo(() => byMasterType(masters, 'Vendor'), [masters]);
   const articles = React.useMemo(() => byMasterType(masters, 'Article'), [masters]);
-  const variants = React.useMemo(() => byMasterType(masters, 'Variant'), [masters]);
 
   const [cat, setCat] = React.useState('');
   const [search, setSearch] = React.useState('');
@@ -136,8 +137,10 @@ export function CostingPage() {
           </div>
           <div>
             <label>Variant</label>
-            <input value={form.variant} onChange={(e) => setField('variant', e.target.value)} list="costVariantList" />
-            <datalist id="costVariantList">{variants.map((v) => <option key={v} value={v} />)}</datalist>
+            <select value={form.variant} onChange={(e) => setField('variant', e.target.value)}>
+              <option value="">Select Variant</option>
+              {variantOptions.map((v) => <option key={v}>{v}</option>)}
+            </select>
           </div>
           <div><label>Qty</label><input type="number" value={form.qty} onChange={(e) => setField('qty', e.target.value)} /></div>
           <div><label>Total Cost</label><input type="number" value={form.amount} onChange={(e) => setField('amount', e.target.value)} /></div>

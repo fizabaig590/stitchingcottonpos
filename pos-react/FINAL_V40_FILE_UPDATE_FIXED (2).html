@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<!-- saved from url=(0068)file:///C:/Users/Acer/Downloads/FINAL_V10_CHANGE_PASSWORD_FIXED.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>FINAL V40 — FILE UPDATE FIXED</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;color:#111827}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;padding:20px}
+.login-box{width:100%;max-width:420px;background:white;border-radius:18px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.login-box h1{margin:0 0 8px}.login-box p{color:#6b7280}
+.app{display:none;min-height:100vh}
+.sidebar{width:280px;background:#0f172a;color:#fff;padding:16px;position:fixed;left:0;top:0;bottom:0;overflow:auto}
+.logo{background:#1e293b;border-radius:14px;padding:15px;text-align:center;margin-bottom:14px}
+.logo h2{margin:0;font-size:20px}.logo p{margin:5px 0 0;color:#cbd5e1;font-size:12px}
+.nav button{width:100%;border:0;background:#1e293b;color:#fff;border-radius:10px;padding:12px;margin-bottom:8px;text-align:left;cursor:pointer;font-size:14px}
+.nav button.active,.nav button:hover{background:#2563eb}.hidden{display:none!important}
+.ceo-side-filter{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px;margin:-4px 0 8px 0}
+.ceo-filter-title{font-size:12px;color:#cbd5e1;margin-bottom:6px;font-weight:bold}
+.ceo-side-filter select{width:100%;padding:9px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:13px}
+.main{margin-left:280px;width:calc(100% - 280px);padding:20px}
+.top,.panel,.card{background:#fff;border-radius:16px;box-shadow:0 5px 18px rgba(0,0,0,.06)}
+.top{padding:18px;margin-bottom:16px;display:flex;justify-content:space-between;gap:12px;align-items:center}.top h1{margin:0}.top p{margin:5px 0 0;color:#6b7280}
+.page{display:none}.page.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.card{padding:16px}.label{color:#6b7280;font-size:13px}.value{font-size:24px;font-weight:700;margin-top:6px}
+.green{color:#16a34a}.red{color:#dc2626}.orange{color:#f59e0b}.purple{color:#7c3aed}.blue{color:#2563eb}
+.panel{padding:18px;margin-bottom:16px}.panel h2{margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-size:13px;color:#374151;margin-bottom:5px}.assignPage{width:auto;margin-right:6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px;font-size:14px}
+textarea{min-height:85px}
+.btn{border:0;background:#2563eb;color:#fff;padding:12px 16px;border-radius:10px;margin:10px 6px 0 0;cursor:pointer}
+.green-bg{background:#16a34a}.red-bg{background:#dc2626}.dark-bg{background:#334155}.orange-bg{background:#f59e0b}.blue-bg{background:#2563eb}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{max-width:270px}
+.table-wrap{overflow:auto;max-height:560px;border:1px solid #e5e7eb;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{position:sticky;top:0;background:#dbeafe;padding:11px;text-align:left;white-space:nowrap;z-index:2}
+td{padding:10px;border-bottom:1px solid #eee;vertical-align:top;white-space:normal;word-break:break-word}
+td[contenteditable="true"]{background:#fffef5;outline:none}
+td[contenteditable="true"]:focus{box-shadow:inset 0 0 0 2px #2563eb;background:#fff}
+tr:nth-child(even) td{background:#fafafa}tr:hover td{background:#fff7d6}
+.notice{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:14px;border-radius:12px;line-height:1.5}
+.smallbtn{border:0;border-radius:7px;padding:7px 10px;color:#fff;background:#334155;cursor:pointer;margin:2px}.smallbtn.delete{background:#dc2626}
+.saved{color:#16a34a;margin-left:8px;font-size:13px}.live-dot{display:inline-block;color:#16a34a;font-weight:bold}.banner{background:#dc2626;color:#fff;padding:14px;border-radius:12px;font-weight:bold;margin-bottom:16px}
+.invoice{max-width:820px;margin:auto;background:white;padding:25px;border-radius:14px}.security-badge{display:inline-block;background:#dcfce7;color:#166534;padding:4px 8px;border-radius:999px;font-size:12px;margin-left:8px}
+@media(max-width:850px){.app{display:block}.sidebar{position:relative;width:100%;height:auto}.main{margin-left:0;width:100%;padding:12px}.top{display:block}}
+@media print{.sidebar,.top,.toolbar,.btn,.smallbtn,.no-print{display:none!important}.main{margin-left:0;width:100%;padding:0}.panel,.card{box-shadow:none;border-radius:0}.page{display:none!important}.page.print-active{display:block!important}.table-wrap{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login">
+  <div class="login-box">
+    <h1>Business ERP Login</h1>
+    <p>Default CEO Login: <b>CEO</b> / <b>1234</b></p><p><b>Secure Mode:</b> password hashing, login lock, session timeout, audit logs.</p>
+    <label>User Name</label><input id="loginName" value="CEO">
+    <label>Password</label><input id="loginPassword" type="password" value="1234">
+    <button class="btn green-bg" id="loginBtn">Login</button>
+  </div>
+</div>
+
+<div id="app" class="app">
+<aside class="sidebar">
+<div class="logo"><h2>Business ERP</h2><p>FINAL V7</p></div>
+<div class="nav" id="navButtons">
+<button class="active" data-page="dashboard">🏠 Dashboard</button>
+<button data-page="ceo" data-admin="1">👑 CEO Page</button>
+<div class="ceo-side-filter" data-admin="1">
+  <div class="ceo-filter-title">CEO Filter</div>
+  <select id="ceoQuickFilter">
+    <option value="">Select File</option>
+    <option value="security">🛡️ Security File</option>
+    <option value="users">🔐 Add User File</option>
+    <option value="pl">📊 P&L File</option>
+  </select>
+</div>
+<button data-page="masters" data-admin="1">🗂️ Master File</button>
+<button data-page="entry">➕ Data Entry</button>
+<button data-page="bulk">📤 Bulk Upload</button>
+<button data-page="sales">🛒 Sale Sheet</button>
+<button data-page="purchases">🧾 Purchases</button>
+<button data-page="preparing">🏷️ Preparing</button>
+<button data-page="costing">📐 Costing</button>
+<button data-page="expense">💸 Expense</button>
+<button data-page="payment">💳 Payment</button>
+<button data-page="receivable">📥 Receivable</button>
+<button data-page="payable">📤 Payable</button>
+<button data-page="inventory">📦 Inventory</button>
+<button data-page="invoice">🧾 Invoice Print</button>
+<button data-page="backup" data-admin="1">💾 Backup / Restore</button>
+<button data-page="records" data-admin="1">📋 All Records</button>
+<button data-page="activity" data-admin="1">📝 Activity Report</button>
+<button data-page="reports" data-admin="1">📑 Reports</button>
+</div>
+</aside>
+<main class="main">
+<div class="top"><div><h1 id="pageTitle">🔑 Change Password</h1><p id="pageSub">Final V7 ERP</p></div><div><button class="btn blue-bg" id="dashboardRefreshBtn">🔄 Refresh Dashboard</button> <span id="whoami">CEO (CEO)</span><button class="btn dark-bg" id="manualRefreshBtn">Refresh</button><button class="btn green-bg" id="topDownloadLatestBtn">Save Latest File</button><button class="btn orange-bg" id="lockAppBtn">Lock</button><button class="btn red-bg" id="logoutBtn">Logout</button></div></div>
+
+<section id="dashboard" class="page active">
+<div class="banner">FINAL V40 — FILE UPDATE FIXED, Login, Add User Limits, CEO/Limited, Master, Bulk Upload, Invoice, Reports, Backup</div>
+<div class="cards">
+<div class="card"><div class="label">Sales</div><div id="dashSales" class="value green">0</div></div>
+<div class="card"><div class="label">Purchases</div><div id="dashPurchases" class="value orange">0</div></div>
+<div class="card"><div class="label">Expense</div><div id="dashExpense" class="value red">0</div></div>
+<div class="card"><div class="label">Receivable</div><div id="dashReceivable" class="value blue">0</div></div>
+<div class="card"><div class="label">Payable</div><div id="dashPayable" class="value red">0</div></div>
+<div class="card"><div class="label">Net P&amp;L</div><div id="dashProfit" class="value green">0</div></div>
+</div>
+<div class="panel"><h2>Recent Entries</h2><div class="table-wrap"><table id="recentTable"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Vendor/Customer</th><th>Article</th><th>Qty</th><th>Amount</th><th>Method</th><th>Status</th><th>Details</th><th>Source</th></tr></thead><tbody></tbody></table></div></div>
+</section>
+
+
+<section id="ceo" class="page">
+<div class="banner">👑 CEO PROFESSIONAL DASHBOARD</div>
+
+<div class="panel">
+<h2>⚡ CEO Quick Actions & Security</h2>
+<div class="toolbar">
+<button class="btn green-bg" data-go-page="users">➕ Add User</button>
+<button class="btn dark-bg" data-go-page="backup">💾 Backup</button>
+<button class="btn orange-bg" onclick="window.print()">🖨️ Print Report</button>
+<button class="btn blue-bg" id="ceoRefreshBtn">🔄 Refresh CEO Data</button>
+<button class="btn red-bg" data-go-page="changepassword">🔐 Change Password</button>
+</div>
+</div>
+
+<div class="cards">
+
+<div class="card"><div class="label">Sales</div><div id="ceoSales" class="value green">0</div></div><div class="card"><div class="label">Purchases</div><div id="ceoPurchases" class="value orange">0</div></div><div class="card"><div class="label">Expense</div><div id="ceoExpense" class="value red">0</div></div><div class="card"><div class="label">Net Profit</div><div id="ceoProfit" class="value green">0</div></div></div><div class="panel"><h2>CEO Recent Activity</h2><button class="btn dark-bg" data-report="ceo">Print/PDF</button><div class="table-wrap"><table id="ceoTable"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Vendor/Customer</th><th>Article</th><th>Qty</th><th>Amount</th><th>Method</th><th>Status</th><th>Details</th><th>Source</th></tr></thead><tbody></tbody></table></div></div>
+</section>
+
+
+<section id="changepassword" class="page">
+<div class="banner">🔑 CHANGE PASSWORD</div>
+<div class="panel">
+<h2>Change Your Password</h2><div class="notice">Only CEO/Admin can access this security section from CEO Dashboard.</div>
+<div class="notice">Current login user ka password yahan se update hoga. Password update ke baad new password local browser mein save ho jayega.</div>
+<div class="grid">
+<div>
+<label>Current Password</label>
+<input type="password" id="currentPassword" placeholder="Current password">
+</div>
+<div>
+<label>New Password</label>
+<input type="password" id="newPassword" placeholder="New password">
+</div>
+<div>
+<label>Confirm New Password</label>
+<input type="password" id="confirmNewPassword" placeholder="Confirm new password">
+</div>
+</div>
+<button class="btn green-bg" id="changePasswordBtn">Update Password</button>
+<span id="changePasswordMsg" class="saved"></span>
+</div>
+</section>
+
+
+<section id="security" class="page">
+<div class="banner">🛡️ SECURITY CENTER — CEO ONLY</div>
+<div class="cards">
+<div class="card"><div class="label">Password Hashing</div><div class="value green">ON</div></div>
+<div class="card"><div class="label">Login Lock</div><div class="value green">ON</div></div>
+<div class="card"><div class="label">Session Timeout</div><div class="value orange">30 Min</div></div>
+<div class="card"><div class="label">Audit Logs</div><div id="auditCount" class="value blue">0</div></div>
+</div>
+<div class="panel"><h2>🔐 Security Settings</h2>
+<div class="notice">Secure upgrade: hashed passwords, wrong-login lock, session timeout, CEO-only security center, masked user passwords, audit logs, and secure backup metadata.</div>
+<div class="grid">
+<div><label>Session Timeout Minutes</label><input type="number" id="sessionTimeoutMin" value="30"></div>
+<div><label>Max Wrong Login Attempts</label><input type="number" id="maxLoginAttempts" value="5"></div>
+</div>
+<button class="btn green-bg" id="saveSecurityBtn">Save Security Settings</button>
+<button class="btn red-bg" id="clearAuditBtn">Clear Audit Logs</button>
+</div>
+<div class="panel"><h2>📋 Audit Logs</h2>
+<div class="toolbar"><input id="auditSearch" placeholder="Search audit logs..."><button class="btn blue-bg" id="refreshAuditBtn">Refresh Logs</button></div>
+<div class="table-wrap"><table id="auditTable"></table></div></div>
+
+<div class="panel" id="securityGuidePanel">
+<h2>✅ Security Guide / Recommended Modifications</h2>
+<div class="notice">
+<strong>Important:</strong> Ye ERP offline HTML/localStorage based hai. Security improve ki gayi hai, lekin internet/public hosting ke liye backend database aur server authentication zaroori hoga.
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Security Area</th><th>Status</th><th>Recommendation</th></tr></thead>
+<tbody>
+<tr><td>CEO Password</td><td>Must Change</td><td>Default CEO password 1234 ko strong password se replace karein.</td></tr>
+<tr><td>Backup</td><td>Critical</td><td>Daily backup JSON download karke USB/Google Drive mein save karein.</td></tr>
+<tr><td>User Access</td><td>Available</td><td>Limited users ko sirf required pages assign karein.</td></tr>
+<tr><td>Audit Logs</td><td>Available</td><td>CEO weekly logs check kare.</td></tr>
+<tr><td>Local Storage</td><td>Browser Based</td><td>Browser/cache clear hone se data loss ho sakta hai, backup zaroori hai.</td></tr>
+<tr><td>Public Hosting</td><td>Not Safe Alone</td><td>Firebase/Supabase backend ke baghair public website par upload na karein.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="users" class="page"><div class="banner">ADD USER OPTION</div><div class="panel"><h2>Add User</h2><div class="grid"><div><label>User Name</label><input id="newUserName"></div><div><label>Password</label><input id="newUserPassword" type="password"></div><div><label>Role</label><select id="newUserRole"><option value="CEO">CEO / Admin - Full Access</option><option value="LIMITED">Limited User - Entry Only</option><option value="SALES">Sales User - Sales Only</option><option value="ACCOUNT">Account User - Account Only</option><option value="CUSTOM">Custom Assign Filter</option></select></div>
+<div><label>Assign Filter / Pages</label><select id="assignFilterPreset">
+<option value="">Select Assign Filter</option>
+<option value="entry,sales,invoice">Sales + Entry</option>
+<option value="entry,purchases,payable,payment">Purchase + Payable</option>
+<option value="expense,payment,receivable,payable">Accounts</option>
+<option value="entry,bulk,sales,purchases,preparing,costing,expense,payment,receivable,payable,invoice">Full Staff</option>
+</select></div>
+</div>
+<div class="panel" style="box-shadow:none;border:1px solid #e5e7eb;margin-top:12px">
+<h3 style="margin:0 0 10px">Page Assign Permissions</h3>
+<div class="grid" id="assignPagesBox">
+<label><input type="checkbox" class="assignPage" value="dashboard" checked> Dashboard</label>
+<label><input type="checkbox" class="assignPage" value="entry"> Data Entry</label>
+<label><input type="checkbox" class="assignPage" value="bulk"> Bulk Upload</label>
+<label><input type="checkbox" class="assignPage" value="sales"> Sale Sheet</label>
+<label><input type="checkbox" class="assignPage" value="purchases"> Purchases</label>
+<label><input type="checkbox" class="assignPage" value="preparing"> Preparing</label>
+<label><input type="checkbox" class="assignPage" value="costing"> Costing</label>
+<label><input type="checkbox" class="assignPage" value="expense"> Expense</label>
+<label><input type="checkbox" class="assignPage" value="payment"> Payment</label>
+<label><input type="checkbox" class="assignPage" value="receivable"> Receivable</label>
+<label><input type="checkbox" class="assignPage" value="payable"> Payable</label>
+<label><input type="checkbox" class="assignPage" value="invoice"> Invoice</label>
+</div>
+</div>
+<button class="btn green-bg" id="addUserBtn">Add User</button><div class="notice" style="margin-top:12px">User Limits: CEO = Full Access, Limited = Entry/Sheets only, Sales = Sales only, Account = Payment/Receivable/Payable only.</div></div><div class="panel"><h2>User List</h2><div class="table-wrap"><table id="usersTable"><thead><tr><th>User Name</th><th>Password</th><th>Limit / Role</th><th>Action</th></tr></thead><tbody><tr><td contenteditable="" data-uid="U1" data-key="name">CEO</td><td contenteditable="" data-uid="U1" data-key="password">1234</td><td contenteditable="" data-uid="U1" data-key="role">CEO</td><td><button class="smallbtn delete" data-deluser="U1">Remove</button></td></tr></tbody></table></div></div></section>
+
+<section id="masters" class="page"><div class="banner">MANUAL ADD MASTER FILE</div><div class="panel"><h2>Manual Add Master Data <span id="masterSaveMsg" class="saved"></span></h2><div class="grid"><div><label>Master Type</label><select id="masterType"><option>Vendor</option><option>Article</option><option>Category</option><option>Expense Category</option><option>Method</option><option>Status</option></select></div><div><label>Name</label><input id="masterName"></div><div><label>Details</label><input id="masterDetails"></div></div><button class="btn green-bg" id="addMasterBtn">Add Master Manually</button><button class="btn dark-bg" id="clearMasterBtn">Clear</button></div>
+<div class="panel">
+<h2>➕ Manual Master Add</h2>
+<div class="grid">
+<div><label>Master Type</label><select id="manualMasterType"><option>Category</option><option>Vendor</option><option>Article</option><option>Expense Category</option><option>Method</option><option>Status</option></select></div>
+<div><label>Name</label><input type="text" id="manualMasterName" placeholder="Enter master name"></div>
+<div><label>Details</label><input type="text" id="manualMasterDetails" placeholder="Optional details"></div>
+</div>
+<div class="toolbar">
+<button class="btn green-bg" id="manualMasterAddBtn">➕ Add Manual Master</button>
+<button class="btn blue-bg" id="manualMasterRefreshBtn">🔄 Refresh Master List</button>
+</div>
+<div class="notice">Manual Add ke baad master list aur Data Entry filters auto update honge.</div>
+</div>
+<div class="panel"><h2>Master List</h2><div class="toolbar"><input id="masterSearch" placeholder="Search master..."><button class="btn blue-bg" id="masterListRefreshBtn">🔄 Refresh Master List</button></div><div class="table-wrap"><table id="masterTable"><thead><tr><th>Type</th><th>Name</th><th>Details</th><th>Action</th></tr></thead><tbody><tr><td contenteditable="" data-mid="M1" data-key="type">Category</td><td contenteditable="" data-mid="M1" data-key="name">Ladies</td><td contenteditable="" data-mid="M1" data-key="details"></td><td><button class="smallbtn delete" data-delmaster="M1">Remove</button></td></tr><tr><td contenteditable="" data-mid="M2" data-key="type">Category</td><td contenteditable="" data-mid="M2" data-key="name">Gents</td><td contenteditable="" data-mid="M2" data-key="details"></td><td><button class="smallbtn delete" data-delmaster="M2">Remove</button></td></tr><tr><td contenteditable="" data-mid="M3" data-key="type">Category</td><td contenteditable="" data-mid="M3" data-key="name">Fabric</td><td contenteditable="" data-mid="M3" data-key="details"></td><td><button class="smallbtn delete" data-delmaster="M3">Remove</button></td></tr><tr><td contenteditable="" data-mid="M4" data-key="type">Expense Category</td><td contenteditable="" data-mid="M4" data-key="name">Rent</td><td contenteditable="" data-mid="M4" data-key="details"></td><td><button class="smallbtn delete" data-delmaster="M4">Remove</button></td></tr><tr><td contenteditable="" data-mid="M5" data-key="type">Expense Category</td><td contenteditable="" data-mid="M5" data-key="name">Salary</td><td contenteditable="" data-mid="M5" data-key="details"></td><td><button class="smallbtn delete" data-delmaster="M5">Remove</button></td></tr><tr><td contenteditable="" data-mid="M6" data-key="type">Expense Category</td><td contenteditable="" data-mid="M6" data-key="name">Ads</td><td contenteditable="" data-mid="M6" data-key="details"></td><td><button class="smallbtn delete" data-delmaster="M6">Remove</button></td></tr></tbody></table></div></div></section>
+
+<section id="entry" class="page">
+<div class="panel">
+<h2>🔎 Data Entry Filters / Auto Fill</h2>
+<div class="notice">Yahan filter select karain, neeche Data Entry form mein Category, Vendor, Article, Method aur Status auto reflect ho jayenge.</div>
+<div class="grid">
+<div><label>Type Filter</label><select id="entryTypeFilter"><option value="">Select Type</option><option>Sale</option><option>Purchase</option><option>Preparing</option><option>Costing</option><option>Expense</option><option>Payment</option><option>Receivable</option><option>Payable</option></select></div>
+<div><label>Category Filter</label><select id="entryCategoryFilter"><option value="">Select Category</option></select></div>
+<div><label>Vendor / Customer Filter</label><select id="entryVendorFilter"><option value="">Select Vendor / Customer</option></select></div>
+<div><label>Article Filter</label><select id="entryArticleFilter"><option value="">Select Article</option></select></div>
+<div><label>Method Filter</label><select id="entryMethodFilter"><option value="">Select Method</option></select></div>
+<div><label>Status Filter</label><select id="entryStatusFilter"><option value="">Select Status</option></select></div>
+</div>
+<button class="btn blue-bg" id="applyEntryFiltersBtn">Apply To Data Entry</button>
+<button class="btn dark-bg" id="clearEntryFiltersBtn">Clear Filters</button>
+</div>
+<div class="panel"><h2>Data Entry <span id="saveMsg" class="saved"></span></h2><div class="grid">
+<div><label>Date</label><input type="date" id="inDate"></div><div><label>Type</label><select id="inType"><option>Sale</option><option>Purchase</option><option>Preparing</option><option>Costing</option><option>Expense</option><option>Payment</option><option>Receivable</option><option>Payable</option></select></div><div><label>Category</label><select id="inCategory"><option>Ladies</option><option>Gents</option><option>Fabric</option><option>Rent</option><option>Salary</option><option>Ads</option></select></div><div><label>Vendor / Customer</label><input id="inVendor" list="vendorList"></div><div><label>Article</label><input id="inArticle" list="articleList"></div><div><label>Qty</label><input type="number" id="inQty"></div><div><label>Amount</label><input type="number" id="inAmount"></div><div><label>Method</label><select id="inMethod"><option>Cash</option><option>Bank</option><option>Card</option><option>EasyPaisa</option><option>JazzCash</option><option>Credit</option><option>Other</option></select></div><div><label>Status</label><select id="inStatus"><option>Completed</option><option>Pending</option><option>Partial</option><option>Preparing</option><option>Ready</option><option>Delivered</option></select></div><div><label>Details</label><textarea id="inDetails"></textarea></div></div><datalist id="vendorList"></datalist><datalist id="articleList"></datalist><button class="btn green-bg" id="saveEntryBtn">Save Entry</button><button class="btn dark-bg" id="clearEntryBtn">Clear</button></div></section>
+
+<section id="bulk" class="page"><div class="panel"><h2>Bulk Upload Sales CSV</h2><div class="notice">Template download karein, CSV fill karein, upload kar ke import karein.</div><button class="btn dark-bg" id="downloadTemplateBtn">Download Template</button><input type="file" id="bulkFile" accept=".csv"><button class="btn green-bg" id="importBulkBtn">Import CSV</button><div class="table-wrap"><table id="bulkTable"></table></div></div></section>
+
+<section id="sales" class="page"><div class="cards"><div class="card"><div class="label">Total Sale</div><div id="salesTotal" class="value green">0</div></div></div><div class="panel"><h2>Sale Sheet</h2><div class="toolbar"><select id="salesCatFilter"><option value="">All Category</option><option>Ladies</option><option>Gents</option><option>Fabric</option><option>Rent</option><option>Salary</option><option>Ads</option></select><input id="salesSearch" placeholder="Search sale..."><button class="btn dark-bg" data-report="sales">Print/PDF</button><button class="btn blue-bg" data-refresh="sales">🔄 Refresh</button></div><div class="table-wrap"><table id="salesTable"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Vendor/Customer</th><th>Article</th><th>Qty</th><th>Amount</th><th>Method</th><th>Status</th><th>Details</th><th>Source</th></tr></thead><tbody></tbody></table></div></div></section>
+<section id="purchases" class="page"><div class="cards"><div class="card"><div class="label">Total Purchases</div><div id="purchaseTotal" class="value orange">0</div></div></div><div class="panel"><h2>Purchases</h2><div class="toolbar"><select id="purchaseCatFilter"><option value="">All Category</option><option>Ladies</option><option>Gents</option><option>Fabric</option><option>Rent</option><option>Salary</option><option>Ads</option></select><input id="purchaseSearch"><button class="btn dark-bg" data-report="purchases">Print/PDF</button><button class="btn blue-bg" data-refresh="purchases">🔄 Refresh</button></div><div class="table-wrap"><table id="purchaseTable"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Vendor/Customer</th><th>Article</th><th>Qty</th><th>Amount</th><th>Method</th><th>Status</th><th>Details</th><th>Source</th></tr></thead><tbody></tbody></table></div></div></section>
+<section id="preparing" class="page"><div class="panel"><h2>Preparing</h2><div class="toolbar"><select id="preparingCatFilter"><option value="">All Category</option><option>Ladies</option><option>Gents</option><option>Fabric</option><option>Rent</option><option>Salary</option><option>Ads</option></select><input id="preparingSearch"><button class="btn dark-bg" data-report="preparing">Print/PDF</button><button class="btn blue-bg" data-refresh="preparing">🔄 Refresh</button></div><div class="table-wrap"><table id="preparingTable"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Vendor/Customer</th><th>Article</th><th>Qty</th><th>Amount</th><th>Method</th><th>Status</th><th>Details</th><th>Source</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="costing" class="page">
+<div class="banner">📐 COSTING SHEET — AS PER MERIT</div>
+
+<div class="cards">
+<div class="card"><div class="label">Total Costing</div><div id="costingTotal" class="value orange">0</div></div>
+<div class="card"><div class="label">Total Qty</div><div id="costingQtyTotal" class="value blue">0</div></div>
+<div class="card"><div class="label">Average Cost / Pc</div><div id="avgCostPerPc" class="value purple">0</div></div>
+<div class="card"><div class="label">Costing Entries</div><div id="costingEntryCount" class="value green">0</div></div>
+</div>
+
+<div class="panel">
+<h2>➕ Costing Entry</h2>
+<div class="notice">Costing sheet ko merit ke mutabiq set kiya gaya hai: Article, Category, Vendor, Qty, Total Cost, Cost/Pc, Method, Status aur Details.</div>
+<div class="grid">
+<div><label>Date</label><input type="date" id="costDate"></div>
+<div><label>Category</label><select id="costCategory"></select></div>
+<div><label>Vendor</label><input id="costVendor" list="vendorList"></div>
+<div><label>Article</label><input id="costArticle" list="articleList"></div>
+<div><label>Qty</label><input type="number" id="costQty"></div>
+<div><label>Total Cost</label><input type="number" id="costAmount"></div>
+<div><label>Cost / Pc</label><input type="number" id="costPerPc" readonly></div>
+<div><label>Method</label><select id="costMethod"></select></div>
+<div><label>Status</label><select id="costStatus"></select></div>
+<div><label>Details</label><textarea id="costDetails"></textarea></div>
+</div>
+<button type="button" class="btn green-bg" id="saveCostingBtn">Save Costing</button>
+<button type="button" class="btn dark-bg" id="clearCostingBtn">Clear Costing</button>
+<button type="button" class="btn blue-bg" data-refresh="costing">🔄 Refresh</button>
+</div>
+
+<div class="panel">
+<h2>📋 Costing Report</h2>
+<div class="toolbar">
+<select id="costingCatFilter"></select>
+<input id="costingSearch" placeholder="Search costing...">
+<button type="button" class="btn dark-bg" data-report="costing">Print/PDF</button>
+<button type="button" class="btn blue-bg" data-refresh="costing">🔄 Refresh</button>
+</div>
+<div class="table-wrap"><table id="costingTable"></table></div>
+</div>
+</section>
+<section id="expense" class="page"><div class="cards"><div class="card"><div class="label">Total Expense</div><div id="expenseTotal" class="value red">0</div></div></div><div class="panel"><h2>Expense</h2><div class="toolbar"><select id="expenseCatFilter"><option value="">All Category</option><option>Rent</option><option>Salary</option><option>Ads</option></select><input id="expenseSearch"><button class="btn blue-bg" data-refresh="expense">🔄 Refresh</button></div><div class="table-wrap"><table id="expenseTable"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Vendor/Customer</th><th>Article</th><th>Qty</th><th>Amount</th><th>Method</th><th>Status</th><th>Details</th><th>Source</th></tr></thead><tbody></tbody></table></div></div></section>
+<section id="payment" class="page"><div class="cards"><div class="card"><div class="label">Total Payment</div><div id="paymentTotal" class="value purple">0</div></div></div><div class="panel"><h2>Payment</h2><div class="toolbar"><select id="paymentCatFilter"><option value="">All Category</option><option>Ladies</option><option>Gents</option><option>Fabric</option><option>Rent</option><option>Salary</option><option>Ads</option></select><input id="paymentSearch"><button class="btn blue-bg" data-refresh="payment">🔄 Refresh</button></div><div class="table-wrap"><table id="paymentTable"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Vendor/Customer</th><th>Article</th><th>Qty</th><th>Amount</th><th>Method</th><th>Status</th><th>Details</th><th>Source</th></tr></thead><tbody></tbody></table></div></div></section>
+<section id="receivable" class="page"><div class="cards"><div class="card"><div class="label">Total Receivable</div><div id="receivableTotal" class="value blue">0</div></div></div><div class="panel"><h2>Receivable</h2><div class="toolbar"><input id="receivableSearch"><button class="btn blue-bg" data-refresh="receivable">🔄 Refresh</button></div><div class="table-wrap"><table id="receivableTable"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Vendor/Customer</th><th>Article</th><th>Qty</th><th>Amount</th><th>Method</th><th>Status</th><th>Details</th><th>Source</th></tr></thead><tbody></tbody></table></div></div></section>
+<section id="payable" class="page"><div class="cards"><div class="card"><div class="label">Total Payable</div><div id="payableTotal" class="value red">0</div></div></div><div class="panel"><h2>Payable</h2><div class="toolbar"><input id="payableSearch"><button class="btn blue-bg" data-refresh="payable">🔄 Refresh</button></div><div class="table-wrap"><table id="payableTable"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Vendor/Customer</th><th>Article</th><th>Qty</th><th>Amount</th><th>Method</th><th>Status</th><th>Details</th><th>Source</th></tr></thead><tbody></tbody></table></div></div></section>
+<section id="pl" class="page"><div class="cards"><div class="card"><div class="label">Sales</div><div id="plSales" class="value green">0</div></div><div class="card"><div class="label">Purchases</div><div id="plPurchases" class="value orange">0</div></div><div class="card"><div class="label">Costing</div><div id="plCosting" class="value orange">0</div></div><div class="card"><div class="label">Expense</div><div id="plExpense" class="value red">0</div></div><div class="card"><div class="label">Net Profit</div><div id="plNet" class="value green">0</div></div></div><div class="panel"><h2>P&amp;L</h2><div class="table-wrap"><table id="plTable"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Vendor/Customer</th><th>Article</th><th>Qty</th><th>Amount</th><th>Method</th><th>Status</th><th>Details</th><th>Source</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="inventory" class="page">
+<div class="banner">📦 INVENTORY / STOCK REPORT</div>
+<div class="cards">
+<div class="card"><div class="label">Purchase Qty</div><div id="invPurchaseQtyTotal" class="value green">0</div></div>
+<div class="card"><div class="label">Sale Qty</div><div id="invSaleQtyTotal" class="value orange">0</div></div>
+<div class="card"><div class="label">Stock Qty</div><div id="invStockQtyTotal" class="value blue">0</div></div>
+</div>
+<div class="panel"><h2>Stock by Article</h2><div class="toolbar"><input id="inventorySearch" placeholder="Search inventory..."><button class="btn blue-bg" id="refreshInventoryBtn">Refresh</button><button class="btn dark-bg" data-report="inventory">Print/PDF</button></div><div class="table-wrap"><table id="inventoryTable"></table></div></div>
+</section>
+<section id="invoice" class="page">
+<div class="panel">
+<h2>🔎 Invoice Print Filter</h2>
+<div class="notice">Sale, Purchase aur Vendor invoice records se filter kar ke invoice auto fill karein.</div>
+<div class="grid">
+<div><label>Invoice Type</label><select id="invoiceTypeFilter">
+<option value="Sale">Sale Invoice</option>
+<option value="Purchase">Purchase Invoice</option>
+<option value="Vendor">Vendor Invoice</option>
+<option value="">All Invoices</option>
+</select></div>
+<div><label>Search Customer / Vendor / Article / Details</label><input id="invoiceRecordFilter" placeholder="Search invoice record..."></div>
+<div><label>Select Invoice Record</label><select id="invoiceRecordSelect"><option value="">Select Invoice Record</option></select></div>
+<div><label>Article Filter</label><select id="invoiceArticleFilter"><option value="">All Articles</option></select></div>
+<div><label>Customer Filter</label><select id="invoiceCustomerFilter"><option value="">All Customers</option></select></div>
+</div>
+<button class="btn blue-bg" id="applyInvoiceFilterBtn">Apply Invoice Filter</button>
+<button class="btn dark-bg" id="clearInvoiceFilterBtn">Clear Filter</button>
+</div>
+<div class="panel">
+<h2>📋 All Invoice Records</h2>
+<div class="table-wrap"><table id="allInvoicesTable"></table></div>
+</div>
+<div class="panel invoice"><h2>Invoice Print</h2><div class="grid"><div><label>Company Name</label><input id="companyName" value="Business ERP"></div><div><label>Company Phone</label><input id="companyPhone"></div><div><label>Company Address</label><input id="companyAddress"></div><div><label>Customer</label><input id="invCustomer"></div><div><label>Invoice No</label><input id="invNo" value="INV-001"></div><div><label>Article</label><input id="invArticle"></div><div><label>Qty</label><input id="invQty" type="number"></div><div><label>Amount</label><input id="invAmount" type="number"></div></div><button class="btn dark-bg" id="printInvoiceBtn">Print Invoice / PDF</button><hr><h2 id="printCompanyName">Business ERP</h2><p id="printCompanyInfo"></p><h2 id="printInvoiceType">Invoice</h2><h2 id="printInvNo">Invoice</h2><p id="printInvCustomer"></p><table><thead><tr><th>Article</th><th>Qty</th><th>Amount</th></tr></thead><tbody><tr><td id="printInvArticle"></td><td id="printInvQty"></td><td id="printInvAmount"></td></tr></tbody></table></div></section>
+
+<section id="backup" class="page">
+<div class="panel" id="autoFileModePanel">
+<h2>✅ File Auto Update Fixed System</h2>
+<div class="notice">
+HTML file browser security ki wajah se apne aap overwrite nahi hoti. Is fixed system mein data auto-save hota hai, aur latest updated ERP file / backup one-click download hoti hai. Auto Download ON kar dein to save ke baad latest file download prompt aaye ga.
+</div>
+<div class="grid">
+<label><input type="checkbox" id="autoDownloadHtmlToggle" style="width:auto"> Auto Download Latest HTML After Save</label>
+<label><input type="checkbox" id="autoDownloadBackupToggle" style="width:auto"> Auto Download Backup JSON After Save</label>
+</div>
+<div class="toolbar">
+<button class="btn green-bg" id="downloadLatestHtmlBtn">⬇️ Download Latest Updated ERP HTML</button>
+<button class="btn orange-bg" id="downloadLatestBackupBtn">💾 Download Latest Backup JSON</button>
+<button class="btn blue-bg" id="forceAutoUpdateBtn">🔄 Refresh / Force Update</button>
+</div>
+<div class="cards">
+<div class="card"><div class="label">Data Auto Save</div><div class="value green">ON</div></div>
+<div class="card"><div class="label">Last Update</div><div id="lastUpdateView" class="value blue">-</div></div>
+</div>
+</div>
+
+<div class="banner">💾 AUTO FILE UPDATE CENTER</div>
+<div class="panel">
+<h2>Auto File Update System</h2>
+<div class="notice">
+Browser security ki wajah se original HTML file direct overwrite nahi hoti. Is version mein data auto-save hota hai aur aap latest updated HTML/backup one-click download kar sakte hain. Auto Download toggle ON karne par save ke baad latest file automatically download hogi.
+</div>
+<div class="cards">
+<div class="card"><div class="label">Data Auto Save</div><div class="value green">ON</div></div>
+<div class="card"><div class="label">Live Refresh</div><div class="value green">ON</div></div>
+<div class="card"><div class="label">Last Update</div><div id="lastUpdateView" class="value blue">-</div></div>
+</div>
+<div class="grid">
+<label><input type="checkbox" id="autoDownloadHtmlToggle" style="width:auto"> Auto Download Latest HTML After Save</label>
+<label><input type="checkbox" id="autoDownloadBackupToggle" style="width:auto"> Auto Download Backup After Save</label>
+</div>
+<button class="btn blue-bg" id="forceAutoUpdateBtn">🔄 Force Auto Update</button>
+<button class="btn green-bg" id="downloadLatestHtmlBtn">⬇️ Download Latest Updated HTML</button>
+<button class="btn orange-bg" id="downloadLatestBackupBtn">💾 Download Latest Backup JSON</button>
+</div>
+
+<div class="banner">💾 AUTO UPDATE / BACKUP CENTER</div>
+<div class="panel"><h2>Auto Update Status</h2>
+<div class="notice">
+Data browser ke andar auto-save hota hai. HTML file ko browser direct overwrite nahi kar sakta, is liye latest updated file download karne ke liye “Download Latest Updated HTML” use karein.
+</div>
+<div class="cards">
+<div class="card"><div class="label">Auto Save</div><div class="value green">ON</div></div>
+<div class="card"><div class="label">Live Refresh</div><div class="value green">ON</div></div>
+<div class="card"><div class="label">Last Update</div><div id="lastUpdateView" class="value blue">-</div></div>
+</div>
+<button class="btn blue-bg" id="forceAutoUpdateBtn">🔄 Force Auto Update</button>
+<button class="btn green-bg" id="downloadLatestHtmlBtn">⬇️ Download Latest Updated HTML</button>
+<button class="btn orange-bg" id="downloadLatestBackupBtn">💾 Download Latest Backup</button>
+</div>
+<div class="panel"><h2>Backup / Restore</h2><div class="notice"><b>Backup Security Warning:</b> Backup file mein sensitive business data hota hai. Is file ko sirf trusted USB/Drive mein save karein.</div><button class="btn green-bg" id="exportBackupBtn">💾 Download Backup JSON</button><button class="btn dark-bg" id="downloadUpdatedHtmlBtn">⬇️ Download Updated HTML</button><input type="file" id="importBackupFile" accept=".json"><button class="btn orange-bg" id="importBackupBtn">Restore Backup</button><button class="btn red-bg" id="clearDataBtn">Clear All Data</button></div></section>
+<section id="activity" class="page">
+<div class="banner">📝 USER ACTIVITY REPORT</div>
+<div class="panel"><h2>Activity / Audit Report</h2><div class="toolbar"><input id="activitySearch" placeholder="Search activity..."><button class="btn blue-bg" id="refreshActivityBtn">Refresh</button><button class="btn dark-bg" data-report="activity">Print/PDF</button></div><div class="table-wrap"><table id="activityTable"></table></div></div>
+</section>
+<section id="records" class="page"><div class="panel"><h2>All Records</h2><div class="toolbar"><select id="recordTypeFilter"><option value="">All Types</option><option>Sale</option><option>Purchase</option><option>Preparing</option><option>Costing</option><option>Expense</option><option>Payment</option><option>Receivable</option><option>Payable</option></select><input id="recordSearch"><button class="btn dark-bg" id="exportAllBtn">Export CSV</button><button class="btn blue-bg" data-refresh="records">🔄 Refresh</button></div><div class="table-wrap"><table id="recordsTable"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Vendor/Customer</th><th>Article</th><th>Qty</th><th>Amount</th><th>Method</th><th>Status</th><th>Details</th><th>Source</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="reports" class="page">
+<div class="banner">📑 BUSINESS REPORTS CENTER</div>
+
+<div class="cards">
+<div class="card">
+<div class="label">Total Sales</div>
+<div id="reportSales" class="value green">0</div>
+</div>
+
+<div class="card">
+<div class="label">Total Purchases</div>
+<div id="reportPurchases" class="value orange">0</div>
+</div>
+
+<div class="card">
+<div class="label">Total Expenses</div>
+<div id="reportExpenses" class="value red">0</div>
+</div>
+
+<div class="card">
+<div class="label">Net Profit</div>
+<div id="reportProfit" class="value blue">0</div>
+</div>
+</div>
+
+<div class="panel">
+<h2>🖨️ Print Reports</h2>
+
+<div class="toolbar">
+<button class="btn green-bg" data-report="sales">Print Sales Report</button>
+<button class="btn orange-bg" data-report="purchases">Print Purchase Report</button>
+<button class="btn red-bg" data-report="expense">Print Expense Report</button>
+<button class="btn dark-bg" data-report="pl">Print P&L Report</button>
+<button class="btn blue-bg" onclick="window.print()">Print Full Dashboard</button><button class="btn dark-bg" data-refresh="reports">🔄 Refresh Reports</button>
+</div>
+
+<div class="notice">
+Reports section se ab aap Sales, Purchase, Expense aur Profit & Loss reports direct print ya PDF save kar sakte hain.
+</div>
+</div>
+
+<div class="panel">
+<h2>📊 Report Summary</h2>
+<div class="table-wrap">
+<table id="reportsTable"></table>
+</div>
+</div>
+</section>
+
+</main></div>
+
+<script>
+(function(){
+var DEFAULT_MASTERS=[{id:"M1",type:"Category",name:"Ladies",details:""},{id:"M2",type:"Category",name:"Gents",details:""},{id:"M3",type:"Category",name:"Fabric",details:""},{id:"M4",type:"Expense Category",name:"Rent",details:""},{id:"M5",type:"Expense Category",name:"Salary",details:""},{id:"M6",type:"Expense Category",name:"Ads",details:""},{id:"M7",type:"Method",name:"Cash",details:""},{id:"M8",type:"Method",name:"Bank",details:""},{id:"M9",type:"Method",name:"Card",details:""},{id:"M10",type:"Method",name:"EasyPaisa",details:""},{id:"M11",type:"Method",name:"JazzCash",details:""},{id:"M12",type:"Method",name:"Credit",details:""},{id:"M13",type:"Status",name:"Completed",details:""},{id:"M14",type:"Status",name:"Pending",details:""},{id:"M15",type:"Status",name:"Partial",details:""},{id:"M16",type:"Status",name:"Preparing",details:""},{id:"M17",type:"Status",name:"Ready",details:""},{id:"M18",type:"Status",name:"Delivered",details:""}];
+var DEFAULT_USERS=[{id:"U1",name:"CEO",password:"1234",role:"CEO"}];
+var records=JSON.parse(localStorage.getItem("v7_records")||"[]"), masters=JSON.parse(localStorage.getItem("v7_masters")||JSON.stringify(DEFAULT_MASTERS)), users=JSON.parse(localStorage.getItem("v7_users")||JSON.stringify(DEFAULT_USERS)), currentUser=null, bulkRows=[];
+var auditLogs=JSON.parse(localStorage.getItem("v7_audit_logs")||"[]");
+var securitySettings=JSON.parse(localStorage.getItem("v7_security_settings")||'{"sessionTimeoutMin":30,"maxLoginAttempts":5}');
+var failedLoginAttempts=parseInt(localStorage.getItem("v7_failed_login_attempts")||"0",10);
+var loginLockedUntil=parseInt(localStorage.getItem("v7_login_locked_until")||"0",10);
+var sessionTimer=null;
+function el(id){return document.getElementById(id)} function num(v){var x=parseFloat(v||0);return isNaN(x)?0:x} function money(v){return Math.round(num(v)).toLocaleString()} 
+function passwordStrength(p){
+  var score=0;
+  p=String(p||"");
+  if(p.length>=8)score++;
+  if(/[A-Z]/.test(p))score++;
+  if(/[0-9]/.test(p))score++;
+  if(/[^A-Za-z0-9]/.test(p))score++;
+  return score;
+}
+function lockApp(){
+  if(typeof audit==="function")audit("APP_LOCK","Manual lock");
+  currentUser=null;
+  if(sessionTimer)clearTimeout(sessionTimer);
+  el("app").style.display="none";
+  el("loginScreen").style.display="flex";
+  el("loginPassword").value="";
+  alert("ERP locked. Login again.");
+}
+function oldHashPassword(p){
+  p=String(p||"");
+  var h=2166136261;
+  for(var i=0;i<p.length;i++){h^=p.charCodeAt(i);h+=(h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24);}
+  return "HASH_"+(h>>>0).toString(16);
+}
+function hashPassword(p){
+  p=String(p||"");
+  var salt="ERP_SECURE_V36_LOCAL_SALT";
+  p=salt+"::"+p;
+  var h1=2166136261,h2=5381;
+  for(var i=0;i<p.length;i++){
+    var c=p.charCodeAt(i);
+    h1^=c;h1+=(h1<<1)+(h1<<4)+(h1<<7)+(h1<<8)+(h1<<24);
+    h2=((h2<<5)+h2)+c;
+  }
+  return "HASH2_"+((h1>>>0).toString(16))+((h2>>>0).toString(16));
+}
+function normalizeUsersSecurity(){var changed=false;users.forEach(function(u){if(u.password&&String(u.password).indexOf("HASH_")!==0){u.passwordHash=hashPassword(u.password);delete u.password;changed=true;}if(!u.passwordHash&&!u.password){u.passwordHash=hashPassword("1234");changed=true;}});if(changed)localStorage.setItem("v7_users",JSON.stringify(users));}
+function checkPassword(u,p){
+  if(!u)return false;
+  if(u.passwordHash){
+    if(u.passwordHash===hashPassword(p))return true;
+    if(String(u.passwordHash).indexOf("HASH_")===0)return u.passwordHash===oldHashPassword(p);
+    return false;
+  }
+  return u.password===p;
+}
+function setUserPassword(u,p){u.passwordHash=hashPassword(p);if(u.password)delete u.password;}
+function audit(action,detail){auditLogs.push({time:new Date().toLocaleString(),user:currentUser?currentUser.name:"SYSTEM",role:currentUser?currentUser.role:"",action:action,detail:detail||""});if(auditLogs.length>500)auditLogs=auditLogs.slice(-500);localStorage.setItem("v7_audit_logs",JSON.stringify(auditLogs));}
+function resetSessionTimer(){if(sessionTimer)clearTimeout(sessionTimer);var mins=num(securitySettings.sessionTimeoutMin)||30;sessionTimer=setTimeout(function(){if(currentUser){audit("SESSION_TIMEOUT","Auto logout");alert("Session expired. Please login again.");logout();}},mins*60*1000);}
+
+function save(){
+  localStorage.setItem("v7_records",JSON.stringify(records));
+  localStorage.setItem("v7_masters",JSON.stringify(masters));
+  localStorage.setItem("v7_users",JSON.stringify(users));
+  localStorage.setItem("v7_last_update",String(Date.now()));
+  liveStatus("Saved / Updated");
+  if(typeof updateLastUpdateView==="function")updateLastUpdateView();
+  if(typeof scheduleAutoFileUpdate==="function")scheduleAutoFileUpdate();
+}
+function liveStatus(msg){
+  if(el("liveStatus")){
+    el("liveStatus").innerText="● "+msg;
+    setTimeout(function(){if(el("liveStatus"))el("liveStatus").innerText="● Live Auto Update ON";},1200);
+  }
+}
+function total(t){return records.filter(r=>r.type===t).reduce((s,r)=>s+num(r.amount),0)} function rowsBy(t){return records.filter(r=>r.type===t)} function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function login(){
+  normalizeUsersSecurity();
+  var now=Date.now();
+  if(loginLockedUntil&&now<loginLockedUntil){alert("Login locked. Try again after "+Math.ceil((loginLockedUntil-now)/60000)+" minute(s).");return;}
+  var n=el("loginName").value.trim(),p=el("loginPassword").value.trim();
+  var u=users.find(function(x){return x.name===n&&checkPassword(x,p);});
+  if(!u){
+    failedLoginAttempts++;
+    localStorage.setItem("v7_failed_login_attempts",String(failedLoginAttempts));
+    audit("FAILED_LOGIN","User: "+n);
+    if(failedLoginAttempts>=(num(securitySettings.maxLoginAttempts)||5)){
+      loginLockedUntil=Date.now()+5*60*1000;
+      localStorage.setItem("v7_login_locked_until",String(loginLockedUntil));
+      alert("Too many wrong attempts. Login locked for 5 minutes.");
+      return;
+    }
+    alert("Wrong login");return;
+  }
+  failedLoginAttempts=0;loginLockedUntil=0;
+  localStorage.setItem("v7_failed_login_attempts","0");
+  localStorage.setItem("v7_login_locked_until","0");
+  if(!u.passwordHash || String(u.passwordHash).indexOf("HASH2_")!==0){setUserPassword(u,p);localStorage.setItem("v7_users",JSON.stringify(users));}
+  currentUser=u;
+  el("loginScreen").style.display="none";
+  el("app").style.display="flex";
+  el("whoami").innerText=u.name+" ("+u.role+")";
+  audit("LOGIN","Successful login");
+  applyRole();
+  resetSessionTimer();
+  render();
+}
+function logout(){
+  if(currentUser)audit("LOGOUT","User logged out");
+  currentUser=null;
+  if(sessionTimer)clearTimeout(sessionTimer);
+  el("app").style.display="none";
+  el("loginScreen").style.display="flex";
+}
+function applyRole(){
+  var role=currentUser ? currentUser.role : "";
+  document.querySelectorAll("#navButtons button").forEach(function(b){b.classList.remove("hidden");});
+  document.querySelectorAll("[data-admin='1']").forEach(function(x){x.classList.remove("hidden");});
+  if(role==="CEO"){return;}
+  var pages=currentUser.assignedPages||defaultPagesForRole(role);
+  document.querySelectorAll("#navButtons button").forEach(function(b){
+    var p=b.getAttribute("data-page");
+    if(pages.indexOf(p)===-1){b.classList.add("hidden");}
+  });
+  document.querySelectorAll("[data-admin='1']").forEach(function(x){if(!x.matches("#navButtons button"))x.classList.add("hidden");});
+}
+function openPage(id){
+  if(id==="changepassword" && currentUser && currentUser.role!=="CEO"){alert("Only CEO can access Change Password");return;}
+  if(currentUser && currentUser.role!=="CEO"){
+    var pages=currentUser.assignedPages||defaultPagesForRole(currentUser.role);
+    if(pages.indexOf(id)===-1){alert("Limited user not allowed");return;}
+  }
+  document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active","print-active");});
+  if(!el(id)){alert("Page not found");return;}
+  el(id).classList.add("active");
+  document.querySelectorAll("#navButtons button").forEach(function(b){b.classList.remove("active");});
+  var btn=document.querySelector('#navButtons button[data-page="'+id+'"]');
+  if(btn)btn.classList.add("active");
+  var titles={security:"🛡️ Security File",users:"🔐 Add User File",pl:"📊 P&L File",changepassword:"🔐 Change Password"};
+  el("pageTitle").innerText=btn?btn.innerText:(titles[id]||"Page");
+  render();
+}
+function showSaved(id){if(el(id)){el(id).innerText="Saved";setTimeout(()=>el(id).innerText="",1200)}}
+function defaultPagesForRole(role){
+  if(role==="CEO")return ["dashboard","ceo","security","users","masters","entry","bulk","sales","purchases","preparing","costing","expense","payment","receivable","payable","pl","invoice","backup","records","reports"];
+  if(role==="SALES")return ["dashboard","entry","bulk","sales","invoice"];
+  if(role==="ACCOUNT")return ["dashboard","expense","payment","receivable","payable","invoice"];
+  return ["dashboard","entry","bulk","sales","purchases","preparing","costing","expense","payment","receivable","payable","invoice"];
+}
+function getAssignedPages(){
+  var checked=[];
+  document.querySelectorAll(".assignPage:checked").forEach(function(c){checked.push(c.value);});
+  if(checked.indexOf("dashboard")===-1)checked.unshift("dashboard");
+  return checked;
+}
+function applyAssignPreset(){
+  var v=el("assignFilterPreset")?el("assignFilterPreset").value:"";
+  var pages=v?v.split(","):[];
+  document.querySelectorAll(".assignPage").forEach(function(c){c.checked=(c.value==="dashboard"||pages.indexOf(c.value)>=0);});
+  if(v && el("newUserRole"))el("newUserRole").value="CUSTOM";
+}
+function applyRolePreset(){
+  var role=el("newUserRole")?el("newUserRole").value:"LIMITED";
+  if(role==="CUSTOM")return;
+  var pages=defaultPagesForRole(role);
+  document.querySelectorAll(".assignPage").forEach(function(c){c.checked=pages.indexOf(c.value)>=0;});
+}
+function addUser(){
+  var n=el("newUserName").value.trim(),p=el("newUserPassword").value.trim(),r=el("newUserRole").value;
+  if(!n||!p){alert("Enter username/password");return;}if(passwordStrength(p)<3){alert("Password weak: minimum 8 characters, number/capital/symbol recommended");return;}
+  if(users.find(function(u){return u.name===n;})){alert("User already exists");return;}
+  var assigned=(r==="CEO")?defaultPagesForRole("CEO"):getAssignedPages();
+  var u={id:"U"+Date.now(),name:n,role:r,assignedPages:assigned};
+  setUserPassword(u,p);
+  users.push(u);
+  save();
+  audit("ADD_USER","Added user: "+n+" Role: "+r+" Pages: "+assigned.join(","));
+  el("newUserName").value="";
+  el("newUserPassword").value="";
+  liveRender();
+  alert("User added with assign filter");
+}
+function removeUser(id){if(confirm("Remove user?")){users=users.filter(u=>u.id!==id);save();liveRender()}}
+function addManualMaster(){
+  var type=el("manualMasterType")?el("manualMasterType").value.trim():"";
+  var name=el("manualMasterName")?el("manualMasterName").value.trim():"";
+  var details=el("manualMasterDetails")?el("manualMasterDetails").value.trim():"";
+  if(!type||!name){alert("Please enter master type and name");return;}
+  var exists=masters.find(function(m){return String(m.type).toLowerCase()===type.toLowerCase() && String(m.name).toLowerCase()===name.toLowerCase();});
+  if(exists){alert("Master already exists");return;}
+  masters.push({id:"M"+Date.now(),type:type,name:name,details:details});
+  save();
+  if(el("manualMasterName"))el("manualMasterName").value="";
+  if(el("manualMasterDetails"))el("manualMasterDetails").value="";
+  updateSelects();
+  renderMaster();
+  liveRender();
+  liveStatus("Master Added");
+  alert("Manual master added successfully");
+}
+function refreshMasterList(){
+  refreshLocalData();
+  updateSelects();
+  renderMaster();
+  liveRender();
+  liveStatus("Master List Refreshed");
+}
+function addMaster(){var n=el("masterName").value.trim();if(!n){alert("Enter master name");return}masters.push({id:"M"+Date.now(),type:el("masterType").value,name:n,details:el("masterDetails").value});save();el("masterName").value="";el("masterDetails").value="";updateSelects();renderMaster();liveRender();showSaved("masterSaveMsg")}
+function removeMaster(id){if(confirm("Remove master?")){masters=masters.filter(function(m){return m.id!==id;});save();updateSelects();renderMaster();liveRender()}}
+function applyEntryFilters(){
+  if(el("entryTypeFilter") && el("entryTypeFilter").value)el("inType").value=el("entryTypeFilter").value;
+  if(el("entryCategoryFilter") && el("entryCategoryFilter").value)el("inCategory").value=el("entryCategoryFilter").value;
+  if(el("entryVendorFilter") && el("entryVendorFilter").value)el("inVendor").value=el("entryVendorFilter").value;
+  if(el("entryArticleFilter") && el("entryArticleFilter").value)el("inArticle").value=el("entryArticleFilter").value;
+  if(el("entryMethodFilter") && el("entryMethodFilter").value)el("inMethod").value=el("entryMethodFilter").value;
+  if(el("entryStatusFilter") && el("entryStatusFilter").value)el("inStatus").value=el("entryStatusFilter").value;
+  liveStatus("Filters Applied");
+}
+function clearEntryFilters(){
+  ["entryTypeFilter","entryCategoryFilter","entryVendorFilter","entryArticleFilter","entryMethodFilter","entryStatusFilter"].forEach(function(id){if(el(id))el(id).value="";});
+  liveStatus("Filters Cleared");
+}
+function setupEntryFilterAutoApply(){
+  ["entryTypeFilter","entryCategoryFilter","entryVendorFilter","entryArticleFilter","entryMethodFilter","entryStatusFilter"].forEach(function(id){
+    if(el(id))el(id).addEventListener("change",applyEntryFilters);
+  });
+  if(el("applyEntryFiltersBtn"))el("applyEntryFiltersBtn").addEventListener("click",applyEntryFilters);
+  if(el("clearEntryFiltersBtn"))el("clearEntryFiltersBtn").addEventListener("click",clearEntryFilters);
+}
+function calcCostPerPc(){
+  var q=num(el("costQty")?el("costQty").value:0);
+  var a=num(el("costAmount")?el("costAmount").value:0);
+  if(el("costPerPc"))el("costPerPc").value=q>0 ? (a/q).toFixed(2) : "";
+}
+function saveCosting(){
+  try{
+    calcCostPerPc();
+    var r={
+      id:"C"+Date.now()+Math.random().toString(16).slice(2),
+      date:el("costDate")?el("costDate").value:"",
+      type:"Costing",
+      category:el("costCategory")?el("costCategory").value:"",
+      vendor:el("costVendor")?el("costVendor").value:"",
+      article:el("costArticle")?el("costArticle").value:"",
+      qty:el("costQty")?el("costQty").value:"",
+      amount:el("costAmount")?el("costAmount").value:"",
+      method:el("costMethod")?el("costMethod").value:"",
+      status:el("costStatus")?el("costStatus").value:"",
+      details:"Cost/Pc: "+((el("costPerPc")&&el("costPerPc").value)||0)+" | "+((el("costDetails")&&el("costDetails").value)||""),
+      source:"Costing Sheet"
+    };
+    if(!r.article && !r.vendor && !r.amount && !r.qty){
+      alert("Please fill costing fields");
+      return;
+    }
+    records.push(r);
+    save();
+    clearCosting(false);
+    liveRender();
+    openPage("costing");
+    alert("Costing saved successfully");
+  }catch(err){
+    alert("Costing save error: "+err.message);
+  }
+}
+function clearCosting(showMsg){
+  ["costDate","costVendor","costArticle","costQty","costAmount","costPerPc","costDetails"].forEach(function(id){
+    if(el(id))el(id).value="";
+  });
+  if(showMsg!==false)liveStatus("Costing Cleared");
+}
+function refreshCosting(){
+  try{
+    refreshLocalData();
+    updateSelects();
+    if(el("costingTable"))el("costingTable").innerHTML=recordTable(filterRows("Costing","costingSearch","costingCatFilter"));
+    updateTotals();
+    liveStatus("Costing Refreshed");
+  }catch(err){
+    alert("Costing refresh error: "+err.message);
+  }
+}
+function setupCosting(){
+  if(el("costQty"))el("costQty").addEventListener("input",calcCostPerPc);
+  if(el("costAmount"))el("costAmount").addEventListener("input",calcCostPerPc);
+  if(el("saveCostingBtn"))el("saveCostingBtn").addEventListener("click",function(e){e.preventDefault();saveCosting();});
+  if(el("clearCostingBtn"))el("clearCostingBtn").addEventListener("click",function(e){e.preventDefault();clearCosting();});
+}
+function addRecord(){var r={id:"R"+Date.now()+Math.random().toString(16).slice(2),date:el("inDate").value,type:el("inType").value,category:el("inCategory").value,vendor:el("inVendor").value,article:el("inArticle").value,qty:el("inQty").value,amount:el("inAmount").value,method:el("inMethod").value,status:el("inStatus").value,details:el("inDetails").value,source:"Manual"};if(!r.amount&&!r.vendor&&!r.article&&!r.details){alert("Fill fields");return}records.push(r);if(r.type==="Purchase"){records.push(Object.assign({},r,{id:"R"+Date.now()+"P",type:"Payable",details:"Auto payable: "+r.details,source:"Auto Purchase"}));records.push(Object.assign({},r,{id:"R"+Date.now()+"PM",type:"Payment",details:"Purchase payment: "+r.details,source:"Auto Purchase"}))}if(r.type==="Sale"&&(r.method==="Credit"||r.status==="Pending"||r.status==="Partial"))records.push(Object.assign({},r,{id:"R"+Date.now()+"R",type:"Receivable",details:"Auto receivable: "+r.details,source:"Auto Sale"}));if(r.type==="Expense")records.push(Object.assign({},r,{id:"R"+Date.now()+"E",type:"Payment",details:"Expense payment: "+r.details,source:"Auto Expense"}));save();["inDate","inVendor","inArticle","inQty","inAmount","inDetails"].forEach(id=>el(id).value="");liveRender();showSaved("saveMsg")}
+function editable(v,id,k){return '<td contenteditable data-rid="'+id+'" data-key="'+k+'">'+esc(v)+'</td>'} function editableM(v,id,k){return '<td contenteditable data-mid="'+id+'" data-key="'+k+'">'+esc(v)+'</td>'} function editableU(v,id,k){return '<td contenteditable data-uid="'+id+'" data-key="'+k+'">'+esc(v)+'</td>'}
+function recordTable(list){var h=["Date","Type","Category","Vendor/Customer","Article","Qty","Amount","Method","Status","Details","Source"];var html="<thead><tr>"+h.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>";list.forEach(r=>{html+="<tr>"+editable(r.date,r.id,"date")+editable(r.type,r.id,"type")+editable(r.category,r.id,"category")+editable(r.vendor,r.id,"vendor")+editable(r.article,r.id,"article")+editable(r.qty,r.id,"qty")+editable(r.amount,r.id,"amount")+editable(r.method,r.id,"method")+editable(r.status,r.id,"status")+editable(r.details,r.id,"details")+"<td>"+esc(r.source)+"</td></tr>"});return html+"</tbody>"}
+function renderUsers(){
+  if(!el("usersTable"))return;
+  el("usersTable").innerHTML="<thead><tr><th>User Name</th><th>Password</th><th>Limit / Role</th><th>Assigned Pages</th><th>Action</th></tr></thead><tbody>"+users.map(function(u){
+    var pages=(u.assignedPages||defaultPagesForRole(u.role)).join(", ");
+    return "<tr>"+editableU(u.name,u.id,"name")+"<td>••••••</td>"+editableU(u.role,u.id,"role")+"<td>"+esc(pages)+"</td>"+'<td><button class="smallbtn delete" data-deluser="'+u.id+'">Remove</button></td></tr>';
+  }).join("")+"</tbody>";
+}
+function renderMaster(){
+  if(!el("masterTable"))return;
+  var q=(el("masterSearch")?el("masterSearch").value:"").toLowerCase();
+  var list=masters.filter(function(m){
+    return !q || String((m.type||"")+" "+(m.name||"")+" "+(m.details||"")).toLowerCase().indexOf(q)>=0;
+  });
+  el("masterTable").innerHTML="<thead><tr><th>Type</th><th>Name</th><th>Details</th><th>Action</th></tr></thead><tbody>"+list.map(function(m){
+    return "<tr>"+editableM(m.type,m.id,"type")+editableM(m.name,m.id,"name")+editableM(m.details,m.id,"details")+'<td><button class="smallbtn delete" data-delmaster="'+m.id+'">Remove</button></td></tr>';
+  }).join("")+"</tbody>";
+}
+function fillSelect(id,arr,all){var s=el(id);if(!s)return;var old=s.value;s.innerHTML=(all?'<option value="">All Category</option>':'')+arr.map(x=>"<option>"+esc(x)+"</option>").join("");if(arr.indexOf(old)>=0||old==="")s.value=old}
+function uniqueArr(arr){
+  var out=[];
+  arr.forEach(function(x){x=String(x||"").trim();if(x && out.indexOf(x)===-1)out.push(x);});
+  return out;
+}
+function optionHtml(arr,first){
+  return (first?'<option value="">'+first+'</option>':'')+arr.map(function(x){return "<option>"+esc(x)+"</option>";}).join("");
+}
+function updateSelects(){
+  var cats=uniqueArr(masters.filter(function(m){return m.type==="Category"||m.type==="Expense Category";}).map(function(m){return m.name;}));
+  var exp=uniqueArr(masters.filter(function(m){return m.type==="Expense Category";}).map(function(m){return m.name;}));
+  var vendors=uniqueArr(masters.filter(function(m){return m.type==="Vendor";}).map(function(m){return m.name;}).concat(records.map(function(r){return r.vendor;})));
+  var articles=uniqueArr(masters.filter(function(m){return m.type==="Article";}).map(function(m){return m.name;}).concat(records.map(function(r){return r.article;})));
+  var methods=uniqueArr(masters.filter(function(m){return m.type==="Method";}).map(function(m){return m.name;}));
+  if(methods.length===0)methods=["Cash","Bank","Card","EasyPaisa","JazzCash","Credit","Other"];
+  var statuses=uniqueArr(masters.filter(function(m){return m.type==="Status";}).map(function(m){return m.name;}));
+  if(statuses.length===0)statuses=["Completed","Pending","Partial","Preparing","Ready","Delivered"];
+
+  fillSelect("inCategory",cats,false);
+  ["salesCatFilter","purchaseCatFilter","preparingCatFilter","costingCatFilter","paymentCatFilter"].forEach(function(id){fillSelect(id,cats,true);});
+  fillSelect("expenseCatFilter",exp,true);
+
+  if(el("inMethod")){var oldM=el("inMethod").value;el("inMethod").innerHTML=optionHtml(methods,"");if(methods.indexOf(oldM)>=0)el("inMethod").value=oldM;}
+  if(el("inStatus")){var oldS=el("inStatus").value;el("inStatus").innerHTML=optionHtml(statuses,"");if(statuses.indexOf(oldS)>=0)el("inStatus").value=oldS;}
+
+  if(el("entryCategoryFilter"))el("entryCategoryFilter").innerHTML=optionHtml(cats,"Select Category");
+  if(el("entryVendorFilter"))el("entryVendorFilter").innerHTML=optionHtml(vendors,"Select Vendor / Customer");
+  if(el("entryArticleFilter"))el("entryArticleFilter").innerHTML=optionHtml(articles,"Select Article");
+  if(el("entryMethodFilter"))el("entryMethodFilter").innerHTML=optionHtml(methods,"Select Method");
+  if(el("entryStatusFilter"))el("entryStatusFilter").innerHTML=optionHtml(statuses,"Select Status");
+  if(el("costCategory"))el("costCategory").innerHTML=optionHtml(cats,"");
+  if(el("costMethod"))el("costMethod").innerHTML=optionHtml(methods,"");
+  if(el("costStatus"))el("costStatus").innerHTML=optionHtml(statuses,"");
+
+  el("vendorList").innerHTML=vendors.map(function(v){return '<option value="'+esc(v)+'"></option>';}).join("");
+  el("articleList").innerHTML=articles.map(function(a){return '<option value="'+esc(a)+'"></option>';}).join("");
+}
+function filterRows(t,sid,cid){var q=(el(sid)?el(sid).value:"").toLowerCase(),c=(el(cid)?el(cid).value:"");return rowsBy(t).filter(r=>(!c||r.category===c)&&(!q||JSON.stringify(r).toLowerCase().includes(q)))}
+function activePageId(){
+  var p=document.querySelector(".page.active");
+  return p ? p.id : "dashboard";
+}
+function refreshLocalData(){
+  records=JSON.parse(localStorage.getItem("v7_records")||"[]");
+  masters=JSON.parse(localStorage.getItem("v7_masters")||JSON.stringify(DEFAULT_MASTERS));
+  users=JSON.parse(localStorage.getItem("v7_users")||JSON.stringify(DEFAULT_USERS));
+  if(currentUser){
+    var fresh=users.find(function(u){return u.id===currentUser.id;});
+    if(fresh) currentUser=fresh;
+  }
+}
+function liveRender(){
+  var active=activePageId();
+  render();
+  document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active","print-active");});
+  if(el(active))el(active).classList.add("active");
+  var btn=document.querySelector('#navButtons button[data-page="'+active+'"]');
+  document.querySelectorAll("#navButtons button").forEach(function(b){b.classList.remove("active");});
+  if(btn)btn.classList.add("active");
+}
+function startAutoUpdate(){
+  var last=localStorage.getItem("v7_last_update")||"0";
+  setInterval(function(){
+    var now=localStorage.getItem("v7_last_update")||"0";
+    if(now!==last){
+      last=now;
+      refreshLocalData();
+      liveRender();
+      liveStatus("Auto Updated");if(typeof updateLastUpdateView==="function")updateLastUpdateView();if(typeof updateLastUpdateView==="function")updateLastUpdateView();updateLastUpdateView();
+    }
+  },700);
+}
+function render(){updateSelects();updateTotals();if(el("recentTable"))el("recentTable").innerHTML=recordTable(records.slice(-10).reverse());if(el("ceoTable"))el("ceoTable").innerHTML=recordTable(records.slice(-20).reverse());renderUsers();renderMaster();el("salesTable").innerHTML=recordTable(filterRows("Sale","salesSearch","salesCatFilter"));el("purchaseTable").innerHTML=recordTable(filterRows("Purchase","purchaseSearch","purchaseCatFilter"));el("preparingTable").innerHTML=recordTable(filterRows("Preparing","preparingSearch","preparingCatFilter"));el("costingTable").innerHTML=recordTable(filterRows("Costing","costingSearch","costingCatFilter"));el("expenseTable").innerHTML=recordTable(filterRows("Expense","expenseSearch","expenseCatFilter"));el("paymentTable").innerHTML=recordTable(filterRows("Payment","paymentSearch","paymentCatFilter"));el("receivableTable").innerHTML=recordTable(filterRows("Receivable","receivableSearch",""));el("payableTable").innerHTML=recordTable(filterRows("Payable","payableSearch",""));el("plTable").innerHTML=recordTable(records.filter(r=>["Sale","Purchase","Costing","Expense"].includes(r.type)));var q=(el("recordSearch")?el("recordSearch").value:"").toLowerCase(),t=(el("recordTypeFilter")?el("recordTypeFilter").value:"");el("recordsTable").innerHTML=recordTable(records.filter(r=>(!t||r.type===t)&&(!q||JSON.stringify(r).toLowerCase().includes(q))));
+if(el("reportsTable"))el("reportsTable").innerHTML=recordTable(records);
+if(el("reportSales"))el("reportSales").innerText=money(total("Sale"));
+if(el("reportPurchases"))el("reportPurchases").innerText=money(total("Purchase"));
+if(el("reportExpenses"))el("reportExpenses").innerText=money(total("Expense"));
+if(el("reportProfit"))el("reportProfit").innerText=money(total("Sale")-total("Purchase")-total("Expense")-total("Costing"))}
+function updateTotals(){var sales=total("Sale"),pur=total("Purchase"),cost=total("Costing"),exp=total("Expense"),rec=total("Receivable"),pay=total("Payable"),prof=sales-pur-cost-exp;var costRows=rowsBy("Costing"),costQty=costRows.reduce(function(s,r){return s+num(r.qty);},0),avgCost=costQty>0?cost/costQty:0;[["costingQtyTotal",costQty],["avgCostPerPc",avgCost],["costingEntryCount",costRows.length],["dashSales",sales],["dashPurchases",pur],["dashExpense",exp],["dashReceivable",rec],["dashPayable",pay],["dashProfit",prof],["ceoSales",sales],["ceoPurchases",pur],["ceoExpense",exp],["ceoProfit",prof],["salesTotal",sales],["purchaseTotal",pur],["costingTotal",cost],["expenseTotal",exp],["paymentTotal",total("Payment")],["receivableTotal",rec],["payableTotal",pay],["plSales",sales],["plPurchases",pur],["plCosting",cost],["plExpense",exp],["plNet",prof]].forEach(x=>{if(el(x[0]))el(x[0]).innerText=money(x[1])});["dashProfit","ceoProfit","plNet"].forEach(id=>{if(el(id))el(id).className="value "+(prof>=0?"green":"red")})}
+function parseCSV(txt){return txt.trim().split(/\r?\n/).map(l=>l.split(","))}
+function downloadTemplate(){download("sale_bulk_template.csv","Date,Category,Customer,Article,Qty,Amount,Method,Status,Details\n2026-05-30,Ladies,Customer,Lawn A101,1,2500,Cash,Completed,Sale detail","text/csv")}
+function importBulk(){var f=el("bulkFile").files[0];if(!f){alert("Select CSV");return}var rd=new FileReader();rd.onload=e=>{var rows=parseCSV(e.target.result);rows.slice(1).forEach(r=>records.push({id:"B"+Date.now()+Math.random(),date:r[0]||"",type:"Sale",category:r[1]||"",vendor:r[2]||"",article:r[3]||"",qty:r[4]||"",amount:r[5]||"",method:r[6]||"",status:r[7]||"",details:r[8]||"",source:"Bulk Upload"}));save();liveRender();alert("Imported")};rd.readAsText(f)}
+function updateCell(id,k,v){var r=records.find(x=>x.id===id);if(r){r[k]=v;save();liveRender();}} 
+function updateMaster(id,k,v){var m=masters.find(x=>x.id===id);if(m){m[k]=v;save();liveRender();}} 
+function updateUser(id,k,v){var u=users.find(x=>x.id===id);if(u){u[k]=v;save();liveRender();}}
+function exportCSV(){var h=["date","type","category","vendor","article","qty","amount","method","status","details","source"];var csv=[h].concat(records.map(r=>h.map(k=>r[k]||""))).map(row=>row.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");download("records.csv",csv,"text/csv")}
+function exportBackup(){
+  var data={records:records,masters:masters,users:users,auditLogs:auditLogs,securitySettings:securitySettings,backupDate:new Date().toISOString(),secureVersion:"V27"};
+  var fn="SECURE_ERP_BACKUP_"+new Date().toISOString().slice(0,10)+".json";
+  download(fn,JSON.stringify(data,null,2),"application/json");
+  audit("BACKUP_EXPORT","Backup downloaded");
+  alert("Secure backup downloaded successfully");
+}
+function importBackup(){
+  var f=el("importBackupFile").files[0];
+  if(!f){alert("Select backup");return;}
+  var rd=new FileReader();
+  rd.onload=function(e){
+    var d=JSON.parse(e.target.result);
+    records=d.records||[];
+    masters=d.masters||DEFAULT_MASTERS;
+    users=d.users||DEFAULT_USERS;
+    auditLogs=d.auditLogs||auditLogs;
+    securitySettings=d.securitySettings||securitySettings;
+    normalizeUsersSecurity();
+    localStorage.setItem("v7_audit_logs",JSON.stringify(auditLogs));
+    localStorage.setItem("v7_security_settings",JSON.stringify(securitySettings));
+    save();
+    audit("BACKUP_IMPORT","Backup restored");
+    liveRender();
+    alert("Secure backup restored");
+  };
+  rd.readAsText(f);
+}
+function clearData(){if(confirm("Clear all?")){records=[];masters=DEFAULT_MASTERS.slice();users=DEFAULT_USERS.slice();save();liveRender()}}
+function updateLastUpdateView(){
+  var ts=localStorage.getItem("v7_last_update");
+  if(el("lastUpdateView")){
+    el("lastUpdateView").innerText=ts ? new Date(parseInt(ts,10)).toLocaleString() : "-";
+  }
+}
+var autoDownloadTimer=null;
+function scheduleAutoFileUpdate(){
+  updateLastUpdateView();
+  var s=JSON.parse(localStorage.getItem("v7_auto_download_settings")||'{"html":false,"backup":false}');
+  if(!s.html&&!s.backup)return;
+  if(autoDownloadTimer)clearTimeout(autoDownloadTimer);
+  autoDownloadTimer=setTimeout(function(){if(s.html)downloadLatestUpdatedHtml(true);if(s.backup)downloadLatestBackup(true);},800);
+}
+function forceAutoUpdate(){
+  refreshLocalData();
+  liveRender();
+  updateLastUpdateView();
+  liveStatus("Force Updated");
+  alert("ERP data refreshed. Latest file download karne ke liye Download Latest Updated HTML press karein.");
+}
+function downloadLatestUpdatedHtml(){
+  try{
+    refreshLocalData();
+    updateLastUpdateView();
+    var content="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+    download("LATEST_UPDATED_SECURE_ERP.html",content,"text/html");
+    audit("LATEST_HTML_DOWNLOAD","Latest updated HTML downloaded");
+    alert("Latest updated HTML downloaded successfully");
+  }catch(err){
+    alert("Latest HTML download error: "+err.message);
+  }
+}
+function downloadLatestBackup(){
+  try{
+    refreshLocalData();
+    exportBackup();
+  }catch(err){
+    alert("Latest backup error: "+err.message);
+  }
+}
+function downloadUpdatedHtml(){download("FINAL_V14_WORKING_ERP.html","<!DOCTYPE html>\\n"+document.documentElement.outerHTML,"text/html")}
+function download(fn,content,type){var b=new Blob([content],{type:type||"application/octet-stream"});var a=document.createElement("a");var url=URL.createObjectURL(b);a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},500);}
+function getInvoiceRecords(){
+  var type=el("invoiceTypeFilter")?el("invoiceTypeFilter").value:"Sale";
+  var allowed=["Sale","Purchase"];
+  return records.filter(function(r){
+    if(type==="Vendor")return r.vendor&&["Purchase","Payable","Payment"].indexOf(r.type)>=0;
+    if(type==="")return allowed.indexOf(r.type)>=0 || r.vendor;
+    return r.type===type;
+  });
+}
+function invoiceLabel(r){
+  if(!r)return "Invoice";
+  if(r.type==="Purchase")return "Purchase Invoice";
+  if(r.type==="Sale")return "Sale Invoice";
+  if(r.type==="Payable"||r.type==="Payment")return "Vendor Invoice";
+  return "Invoice";
+}
+function renderInvoiceFilters(){
+  if(!el("invoiceRecordSelect"))return;
+  var q=(el("invoiceRecordFilter")?el("invoiceRecordFilter").value:"").toLowerCase();
+  var articleF=(el("invoiceArticleFilter")?el("invoiceArticleFilter").value:"");
+  var customerF=(el("invoiceCustomerFilter")?el("invoiceCustomerFilter").value:"");
+  var list0=getInvoiceRecords();
+  var articles=[];var parties=[];
+  list0.forEach(function(r){
+    if(r.article&&articles.indexOf(r.article)===-1)articles.push(r.article);
+    if(r.vendor&&parties.indexOf(r.vendor)===-1)parties.push(r.vendor);
+  });
+  if(el("invoiceArticleFilter")){
+    var oldA=el("invoiceArticleFilter").value;
+    el("invoiceArticleFilter").innerHTML='<option value="">All Articles</option>'+articles.map(function(a){return "<option>"+esc(a)+"</option>";}).join("");
+    el("invoiceArticleFilter").value=oldA;
+  }
+  if(el("invoiceCustomerFilter")){
+    var oldC=el("invoiceCustomerFilter").value;
+    el("invoiceCustomerFilter").innerHTML='<option value="">All Customers / Vendors</option>'+parties.map(function(c){return "<option>"+esc(c)+"</option>";}).join("");
+    el("invoiceCustomerFilter").value=oldC;
+  }
+  var list=list0.filter(function(r){
+    return (!articleF||r.article===articleF)&&(!customerF||r.vendor===customerF)&&(!q||JSON.stringify(r).toLowerCase().indexOf(q)>=0);
+  });
+  el("invoiceRecordSelect").innerHTML='<option value="">Select Invoice Record</option>'+list.map(function(r){
+    return '<option value="'+esc(r.id)+'">'+esc(invoiceLabel(r)+" | "+(r.date||"")+" | "+(r.vendor||"Party")+" | "+(r.article||"Article")+" | Qty: "+(r.qty||"")+" | Amount: "+(r.amount||""))+'</option>';
+  }).join("");
+  if(el("allInvoicesTable")){
+    el("allInvoicesTable").innerHTML="<thead><tr><th>Invoice Type</th><th>Date</th><th>Party</th><th>Article</th><th>Qty</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody>"+list.map(function(r){
+      return "<tr><td>"+esc(invoiceLabel(r))+"</td><td>"+esc(r.date)+"</td><td>"+esc(r.vendor)+"</td><td>"+esc(r.article)+"</td><td>"+esc(r.qty)+"</td><td>"+esc(r.amount)+"</td><td>"+esc(r.status)+"</td><td><button class='smallbtn' data-invoice-id='"+esc(r.id)+"'>Load</button></td></tr>";
+    }).join("")+"</tbody>";
+  }
+}
+function applyInvoiceFilter(){
+  var id=el("invoiceRecordSelect")?el("invoiceRecordSelect").value:"";
+  if(!id){alert("Please select invoice record");return;}
+  var r=records.find(function(x){return x.id===id;});
+  if(!r){alert("Record not found");return;}
+  if(el("invCustomer"))el("invCustomer").value=r.vendor||"";
+  if(el("invArticle"))el("invArticle").value=r.article||"";
+  if(el("invQty"))el("invQty").value=r.qty||"";
+  if(el("invAmount"))el("invAmount").value=r.amount||"";
+  if(el("invNo"))el("invNo").value=(r.type==="Purchase"?"PINV-":r.type==="Sale"?"SINV-":"VINV-")+String(Date.now()).slice(-6);
+  if(el("printInvoiceType"))el("printInvoiceType").innerText=invoiceLabel(r);
+  liveStatus("Invoice Filter Applied");
+}
+function clearInvoiceFilter(){
+  ["invoiceRecordFilter","invoiceRecordSelect","invoiceArticleFilter","invoiceCustomerFilter","invCustomer","invArticle","invQty","invAmount"].forEach(function(id){if(el(id))el(id).value="";});
+  renderInvoiceFilters();
+  liveStatus("Invoice Filter Cleared");
+}
+function printInvoice(){
+  var selectedId=el("invoiceRecordSelect")?el("invoiceRecordSelect").value:"";
+  var rec=selectedId?records.find(function(x){return x.id===selectedId;}):null;
+  if(el("printInvoiceType"))el("printInvoiceType").innerText=rec?invoiceLabel(rec):"Invoice";
+  if(el("printCompanyName"))el("printCompanyName").innerText=el("companyName")?el("companyName").value:"Business ERP";
+  if(el("printCompanyInfo"))el("printCompanyInfo").innerText=((el("companyPhone")?el("companyPhone").value:"")+" "+(el("companyAddress")?el("companyAddress").value:"")).trim();
+  el("printInvNo").innerText=el("invNo").value;
+  el("printInvCustomer").innerText="Customer/Vendor: "+el("invCustomer").value;
+  el("printInvArticle").innerText=el("invArticle").value;
+  el("printInvQty").innerText=el("invQty").value;
+  el("printInvAmount").innerText=money(el("invAmount").value);
+  window.print();
+}
+function printReport(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("print-active"));el(id).classList.add("print-active");window.print()}
+
+
+
+
+function renderCeoFolder(){
+  if(!el("ceoFolderTable"))return;
+  var type=(el("ceoFolderTypeFilter")?el("ceoFolderTypeFilter").value:"");
+  var q=(el("ceoFolderSearch")?el("ceoFolderSearch").value:"").toLowerCase();
+  var files=[
+    {type:"security",name:"Security File",page:"security",details:"Password hashing, login lock, session timeout, audit logs"},
+    {type:"users",name:"Add User File",page:"users",details:"User roles, limits, add/remove users"},
+    {type:"pl",name:"P&L File",page:"pl",details:"Profit & Loss, sales, purchase, costing, expense"}
+  ];
+  var list=files.filter(function(f){
+    return (!type||f.type===type) && (!q||JSON.stringify(f).toLowerCase().indexOf(q)>=0);
+  });
+  document.querySelectorAll(".ceo-file-card").forEach(function(card){
+    var t=card.getAttribute("data-ceo-file");
+    var text=card.innerText.toLowerCase();
+    card.style.display=(!type||t===type)&&(!q||text.indexOf(q)>=0)?"block":"none";
+  });
+  el("ceoFolderTable").innerHTML="<thead><tr><th>File</th><th>Type</th><th>Details</th><th>Action</th></tr></thead><tbody>"+list.map(function(f){
+    return "<tr><td>"+esc(f.name)+"</td><td>"+esc(f.type)+"</td><td>"+esc(f.details)+"</td><td><button class='smallbtn' data-go-page='"+esc(f.page)+"'>Open</button></td></tr>";
+  }).join("")+"</tbody>";
+}
+function refreshCeoFolder(){
+  refreshLocalData();
+  renderCeoFolder();
+  liveStatus("CEO Folder Refreshed");
+}
+
+function handleCEOFilter(){
+  var s=el("ceoQuickFilter");
+  var v=s?s.value:"";
+  if(!v)return;
+  if(v==="security")openPage("security");
+  else if(v==="users")openPage("users");
+  else if(v==="pl")openPage("pl");
+  if(s)s.value="";
+}
+
+function renderInventory(){
+  if(!el("inventoryTable"))return;
+  var q=(el("inventorySearch")?el("inventorySearch").value:"").toLowerCase();
+  var map={};
+  records.forEach(function(r){
+    var article=(r.article||"No Article").trim()||"No Article";
+    if(!map[article])map[article]={article:article,category:r.category||"",vendor:r.vendor||"",purchaseQty:0,saleQty:0,stockQty:0,purchaseAmount:0,saleAmount:0};
+    if(r.type==="Purchase"){map[article].purchaseQty+=num(r.qty);map[article].purchaseAmount+=num(r.amount);}
+    if(r.type==="Sale"){map[article].saleQty+=num(r.qty);map[article].saleAmount+=num(r.amount);}
+    map[article].stockQty=map[article].purchaseQty-map[article].saleQty;
+  });
+  var list=Object.keys(map).map(function(k){return map[k];}).filter(function(x){return !q||JSON.stringify(x).toLowerCase().indexOf(q)>=0;});
+  var purchaseQty=list.reduce(function(s,x){return s+x.purchaseQty;},0);
+  var saleQty=list.reduce(function(s,x){return s+x.saleQty;},0);
+  var stockQty=list.reduce(function(s,x){return s+x.stockQty;},0);
+  if(el("invPurchaseQtyTotal"))el("invPurchaseQtyTotal").innerText=money(purchaseQty);
+  if(el("invSaleQtyTotal"))el("invSaleQtyTotal").innerText=money(saleQty);
+  if(el("invStockQtyTotal"))el("invStockQtyTotal").innerText=money(stockQty);
+  el("inventoryTable").innerHTML="<thead><tr><th>Article</th><th>Category</th><th>Vendor</th><th>Purchase Qty</th><th>Sale Qty</th><th>Stock Qty</th><th>Purchase Amount</th><th>Sale Amount</th></tr></thead><tbody>"+list.map(function(x){
+    return "<tr><td>"+esc(x.article)+"</td><td>"+esc(x.category)+"</td><td>"+esc(x.vendor)+"</td><td>"+money(x.purchaseQty)+"</td><td>"+money(x.saleQty)+"</td><td>"+money(x.stockQty)+"</td><td>"+money(x.purchaseAmount)+"</td><td>"+money(x.saleAmount)+"</td></tr>";
+  }).join("")+"</tbody>";
+}
+function renderActivity(){
+  if(!el("activityTable"))return;
+  var q=(el("activitySearch")?el("activitySearch").value:"").toLowerCase();
+  var list=(typeof auditLogs!=="undefined"?auditLogs:[]).filter(function(a){return !q||JSON.stringify(a).toLowerCase().indexOf(q)>=0;}).slice().reverse();
+  el("activityTable").innerHTML="<thead><tr><th>Time</th><th>User</th><th>Role</th><th>Action</th><th>Details</th></tr></thead><tbody>"+list.map(function(a){
+    return "<tr><td>"+esc(a.time)+"</td><td>"+esc(a.user)+"</td><td>"+esc(a.role)+"</td><td>"+esc(a.action)+"</td><td>"+esc(a.detail)+"</td></tr>";
+  }).join("")+"</tbody>";
+}
+function renderAuditLogs(){
+  if(!el("auditTable"))return;
+  var q=(el("auditSearch")?el("auditSearch").value:"").toLowerCase();
+  var list=auditLogs.filter(function(a){return !q||JSON.stringify(a).toLowerCase().indexOf(q)>=0;}).slice().reverse();
+  if(el("auditCount"))el("auditCount").innerText=auditLogs.length;
+  el("auditTable").innerHTML="<thead><tr><th>Time</th><th>User</th><th>Role</th><th>Action</th><th>Detail</th></tr></thead><tbody>"+list.map(function(a){
+    return "<tr><td>"+esc(a.time)+"</td><td>"+esc(a.user)+"</td><td>"+esc(a.role)+"</td><td>"+esc(a.action)+"</td><td>"+esc(a.detail)+"</td></tr>";
+  }).join("")+"</tbody>";
+}
+function saveSecuritySettings(){
+  securitySettings.sessionTimeoutMin=num(el("sessionTimeoutMin").value)||30;
+  securitySettings.maxLoginAttempts=num(el("maxLoginAttempts").value)||5;
+  localStorage.setItem("v7_security_settings",JSON.stringify(securitySettings));
+  audit("SECURITY_SETTINGS","Settings updated");
+  resetSessionTimer();
+  renderAuditLogs();
+  alert("Security settings saved");
+}
+function clearAuditLogs(){
+  if(confirm("Clear audit logs?")){
+    auditLogs=[];
+    localStorage.setItem("v7_audit_logs","[]");
+    renderAuditLogs();
+    alert("Audit logs cleared");
+  }
+}
+function loadSecuritySettings(){
+  if(el("sessionTimeoutMin"))el("sessionTimeoutMin").value=securitySettings.sessionTimeoutMin||30;
+  if(el("maxLoginAttempts"))el("maxLoginAttempts").value=securitySettings.maxLoginAttempts||5;
+  renderAuditLogs();
+}
+function universalRefresh(page){
+  try{
+    refreshLocalData();
+    liveRender();
+    liveStatus((page||"Page")+" Refreshed");
+  }catch(err){
+    alert("Refresh error: "+err.message);
+  }
+}
+
+function refreshCEOData(){
+  try{
+    refreshLocalData();
+    updateTotals();
+    if(el("ceoTable"))el("ceoTable").innerHTML=recordTable(records.slice(-20).reverse());
+    if(el("recentTable"))el("recentTable").innerHTML=recordTable(records.slice(-10).reverse());
+    if(el("reportsTable"))el("reportsTable").innerHTML=recordTable(records);
+    liveStatus("CEO Data Refreshed");
+    alert("CEO data refreshed successfully");
+  }catch(err){
+    alert("Refresh error: "+err.message);
+  }
+}
+
+function changePassword(){
+  if(!currentUser){alert("Please login first");return;}
+  var page=document.getElementById("changepassword");
+  var cpInput=page?page.querySelector("#currentPassword"):el("currentPassword");
+  var npInput=page?page.querySelector("#newPassword"):el("newPassword");
+  var cnInput=page?page.querySelector("#confirmNewPassword"):el("confirmNewPassword");
+  var cp=cpInput?cpInput.value.trim():"",np=npInput?npInput.value.trim():"",cn=cnInput?cnInput.value.trim():np;
+  if(!cp||!np||!cn){alert("Please enter current, new and confirm password");return;}
+  if(!checkPassword(currentUser,cp)){alert("Current password incorrect");return;}
+  if(passwordStrength(np)<3){alert("Password weak: minimum 8 characters, number/capital/symbol recommended");return;}
+  if(np!==cn){alert("New password and confirm password not matched");return;}
+  var u=users.find(function(x){return x.id===currentUser.id;});
+  if(!u){alert("User not found");return;}
+  setUserPassword(u,np);
+  currentUser=u;
+  save();
+  audit("CHANGE_PASSWORD","Password changed");
+  if(el("changePasswordMsg")){el("changePasswordMsg").innerText="Password Updated Securely";setTimeout(function(){el("changePasswordMsg").innerText=""},2000);}
+  alert("Password updated securely. Next login mein new password use karein.");
+  [cpInput,npInput,cnInput].forEach(function(input){if(input)input.value="";});
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+document.body.addEventListener("click",function(e){
+  if(e.target && e.target.id==="saveCostingBtn"){e.preventDefault();saveCosting();}
+  if(e.target && e.target.id==="clearCostingBtn"){e.preventDefault();clearCosting();}
+  if(e.target && e.target.getAttribute("data-refresh")==="costing"){e.preventDefault();refreshCosting();}
+  if(e.target && e.target.getAttribute("data-report")==="costing"){e.preventDefault();printReport("costing");}
+});
+el("loginBtn").addEventListener("click",login);el("logoutBtn").addEventListener("click",logout);if(el("lockAppBtn"))el("lockAppBtn").addEventListener("click",lockApp);if(el("manualRefreshBtn"))el("manualRefreshBtn").addEventListener("click",function(){refreshLocalData();liveRender();refreshCEOData();});document.querySelectorAll("#navButtons button").forEach(b=>b.addEventListener("click",()=>openPage(b.getAttribute("data-page"))));
+document.body.addEventListener("click",function(e){
+  var pg=e.target.getAttribute("data-go-page");
+  if(pg){ openPage(pg); }
+});
+if(el("changePasswordBtn")) el("changePasswordBtn").addEventListener("click",changePassword);if(el("ceoRefreshBtn"))el("ceoRefreshBtn").addEventListener("click",refreshCEOData);
+document.querySelectorAll("[data-refresh]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    universalRefresh(btn.getAttribute("data-refresh"));
+  });
+});
+if(el("dashboardRefreshBtn"))el("dashboardRefreshBtn").addEventListener("click",function(){universalRefresh("Dashboard");});
+
+["currentPassword","newPassword","confirmNewPassword"].forEach(function(id){
+  if(el(id)) el(id).addEventListener("keydown",function(e){ if(e.key==="Enter") changePassword(); });
+});el("addUserBtn").addEventListener("click",addUser);el("addMasterBtn").addEventListener("click",addMaster);el("saveEntryBtn").addEventListener("click",addRecord);el("clearEntryBtn").addEventListener("click",()=>["inDate","inVendor","inArticle","inQty","inAmount","inDetails"].forEach(id=>el(id).value=""));el("downloadTemplateBtn").addEventListener("click",downloadTemplate);el("importBulkBtn").addEventListener("click",importBulk);el("exportAllBtn").addEventListener("click",exportCSV);el("exportBackupBtn").addEventListener("click",exportBackup);el("importBackupBtn").addEventListener("click",importBackup);el("clearDataBtn").addEventListener("click",clearData);el("downloadUpdatedHtmlBtn").addEventListener("click",downloadUpdatedHtml);el("printInvoiceBtn").addEventListener("click",printInvoice);document.body.addEventListener("blur",e=>{var k=e.target.getAttribute("data-key");if(e.target.getAttribute("data-rid"))updateCell(e.target.getAttribute("data-rid"),k,e.target.innerText.trim());if(e.target.getAttribute("data-mid"))updateMaster(e.target.getAttribute("data-mid"),k,e.target.innerText.trim());if(e.target.getAttribute("data-uid"))updateUser(e.target.getAttribute("data-uid"),k,e.target.innerText.trim())},true);document.body.addEventListener("click",e=>{if(e.target.getAttribute("data-delmaster"))removeMaster(e.target.getAttribute("data-delmaster"));if(e.target.getAttribute("data-deluser"))removeUser(e.target.getAttribute("data-deluser"));if(e.target.getAttribute("data-report"))printReport(e.target.getAttribute("data-report"))});["salesSearch","purchaseSearch","preparingSearch","costingSearch","expenseSearch","paymentSearch","receivableSearch","payableSearch","recordSearch","masterSearch"].forEach(id=>{if(el(id))el(id).addEventListener("input",render)});["salesCatFilter","purchaseCatFilter","preparingCatFilter","costingCatFilter","expenseCatFilter","paymentCatFilter","recordTypeFilter"].forEach(id=>{if(el(id))el(id).addEventListener("change",render)});setupEntryFilterAutoApply();setupCosting();if(el("manualMasterAddBtn"))el("manualMasterAddBtn").addEventListener("click",addManualMaster);if(el("manualMasterRefreshBtn"))el("manualMasterRefreshBtn").addEventListener("click",refreshMasterList);if(el("masterListRefreshBtn"))el("masterListRefreshBtn").addEventListener("click",refreshMasterList);if(el("masterSearch"))el("masterSearch").addEventListener("input",renderMaster);if(el("manualMasterAddBtn"))el("manualMasterAddBtn").addEventListener("click",addManualMaster);if(el("manualMasterRefreshBtn"))el("manualMasterRefreshBtn").addEventListener("click",refreshMasterList);if(el("masterListRefreshBtn"))el("masterListRefreshBtn").addEventListener("click",refreshMasterList);if(el("masterSearch"))el("masterSearch").addEventListener("input",renderMaster);normalizeUsersSecurity();
+["click","keypress","mousemove"].forEach(function(ev){document.addEventListener(ev,function(){if(currentUser)resetSessionTimer();});});
+if(el("saveSecurityBtn"))el("saveSecurityBtn").addEventListener("click",saveSecuritySettings);
+if(el("clearAuditBtn"))el("clearAuditBtn").addEventListener("click",clearAuditLogs);
+if(el("refreshAuditBtn"))el("refreshAuditBtn").addEventListener("click",renderAuditLogs);
+if(el("auditSearch"))el("auditSearch").addEventListener("input",renderAuditLogs);
+loadSecuritySettings();
+if(el("ceoFolderTypeFilter"))el("ceoFolderTypeFilter").addEventListener("change",renderCeoFolder);
+if(el("ceoFolderSearch"))el("ceoFolderSearch").addEventListener("input",renderCeoFolder);
+if(el("refreshCeoFolderBtn"))el("refreshCeoFolderBtn").addEventListener("click",refreshCeoFolder);
+
+if(el("ceoQuickFilter"))el("ceoQuickFilter").addEventListener("change",handleCEOFilter);
+
+if(el("forceAutoUpdateBtn"))el("forceAutoUpdateBtn").addEventListener("click",forceAutoUpdate);
+if(el("downloadLatestHtmlBtn"))el("downloadLatestHtmlBtn").addEventListener("click",downloadLatestUpdatedHtml);
+if(el("downloadLatestBackupBtn"))el("downloadLatestBackupBtn").addEventListener("click",downloadLatestBackup);
+updateLastUpdateView();
+
+if(el("assignFilterPreset"))el("assignFilterPreset").addEventListener("change",applyAssignPreset);
+if(el("newUserRole"))el("newUserRole").addEventListener("change",applyRolePreset);
+applyRolePreset();
+if(el("inventorySearch"))el("inventorySearch").addEventListener("input",renderInventory);
+if(el("refreshInventoryBtn"))el("refreshInventoryBtn").addEventListener("click",renderInventory);
+if(el("activitySearch"))el("activitySearch").addEventListener("input",renderActivity);
+if(el("refreshActivityBtn"))el("refreshActivityBtn").addEventListener("click",renderActivity);
+if(el("invoiceRecordFilter"))el("invoiceRecordFilter").addEventListener("input",renderInvoiceFilters);
+if(el("invoiceArticleFilter"))el("invoiceArticleFilter").addEventListener("change",renderInvoiceFilters);
+if(el("invoiceCustomerFilter"))el("invoiceCustomerFilter").addEventListener("change",renderInvoiceFilters);
+if(el("invoiceRecordSelect"))el("invoiceRecordSelect").addEventListener("change",applyInvoiceFilter);
+if(el("applyInvoiceFilterBtn"))el("applyInvoiceFilterBtn").addEventListener("click",applyInvoiceFilter);
+if(el("clearInvoiceFilterBtn"))el("clearInvoiceFilterBtn").addEventListener("click",clearInvoiceFilter);
+
+if(el("invoiceTypeFilter"))el("invoiceTypeFilter").addEventListener("change",renderInvoiceFilters);
+document.body.addEventListener("click",function(e){
+  var iid=e.target.getAttribute("data-invoice-id");
+  if(iid && el("invoiceRecordSelect")){el("invoiceRecordSelect").value=iid;applyInvoiceFilter();}
+});
+
+if(el("downloadLatestHtmlBtn"))el("downloadLatestHtmlBtn").addEventListener("click",function(){downloadLatestUpdatedHtml(false);});
+if(el("downloadLatestBackupBtn"))el("downloadLatestBackupBtn").addEventListener("click",function(){downloadLatestBackup(false);});
+if(el("forceAutoUpdateBtn"))el("forceAutoUpdateBtn").addEventListener("click",forceAutoUpdate);
+if(el("autoDownloadHtmlToggle"))el("autoDownloadHtmlToggle").addEventListener("change",saveAutoDownloadSettings);
+if(el("autoDownloadBackupToggle"))el("autoDownloadBackupToggle").addEventListener("change",saveAutoDownloadSettings);
+if(el("topDownloadLatestBtn"))el("topDownloadLatestBtn").addEventListener("click",function(){downloadLatestUpdatedHtml(false);});
+if(typeof loadAutoDownloadSettings==="function")loadAutoDownloadSettings();
+render();startAutoUpdate()});
+})();
+</script>
+
+
+</body></html>

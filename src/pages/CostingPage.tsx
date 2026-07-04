@@ -3,6 +3,8 @@ import { usePosStore } from '../store/usePosStore';
 import { RecordsTable } from '../components/tables/RecordsTable';
 import { byMasterType } from './pageHelpers';
 
+const variantOptions = ['X Small', 'Small', 'Medium', 'Large', 'X Large'];
+
 export function CostingPage() {
   const records = usePosStore((s) => s.records);
   const masters = usePosStore((s) => s.masters);
@@ -30,6 +32,7 @@ export function CostingPage() {
     category: cats[0] || 'Ladies',
     vendor: '',
     article: '',
+    variant: '',
     qty: '',
     amount: '',
     method: methods[0] || 'Cash',
@@ -69,6 +72,7 @@ export function CostingPage() {
       date: new Date().toISOString().slice(0, 10),
       vendor: '',
       article: '',
+      variant: '',
       qty: '',
       amount: '',
       details: '',
@@ -77,7 +81,7 @@ export function CostingPage() {
 
   const saveCosting = () => {
     setMsg('');
-    if (!form.amount && !form.qty && !form.article && !form.details) {
+    if (!form.amount && !form.qty && !form.article && !form.variant && !form.details) {
       setMsg('Fill costing fields.');
       return;
     }
@@ -130,6 +134,13 @@ export function CostingPage() {
             <label>Article</label>
             <input value={form.article} onChange={(e) => setField('article', e.target.value)} list="costArticleList" />
             <datalist id="costArticleList">{articles.map((a) => <option key={a} value={a} />)}</datalist>
+          </div>
+          <div>
+            <label>Variant</label>
+            <select value={form.variant} onChange={(e) => setField('variant', e.target.value)}>
+              <option value="">Select Variant</option>
+              {variantOptions.map((v) => <option key={v}>{v}</option>)}
+            </select>
           </div>
           <div><label>Qty</label><input type="number" value={form.qty} onChange={(e) => setField('qty', e.target.value)} /></div>
           <div><label>Total Cost</label><input type="number" value={form.amount} onChange={(e) => setField('amount', e.target.value)} /></div>

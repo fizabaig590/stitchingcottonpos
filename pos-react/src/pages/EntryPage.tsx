@@ -112,14 +112,16 @@ const fieldLabels: Record<FormKey, string> = {
   details: 'Details',
 };
 
+const variantOptions = ['X Small', 'Small', 'Medium', 'Large', 'X Large'];
+
 export function EntryPage() {
+  const records = usePosStore((s) => s.records);
   const masters = usePosStore((s) => s.masters);
   const addRecord = usePosStore((s) => s.addRecord);
   const categories = React.useMemo(() => [...byMasterType(masters, 'Category'), ...byMasterType(masters, 'Expense Category')], [masters]);
   const methods = React.useMemo(() => byMasterType(masters, 'Method'), [masters]);
   const statuses = React.useMemo(() => byMasterType(masters, 'Status'), [masters]);
   const articles = React.useMemo(() => byMasterType(masters, 'Article'), [masters]);
-  const variants = React.useMemo(() => byMasterType(masters, 'Variant'), [masters]);
   const vendors = React.useMemo(() => byMasterType(masters, 'Vendor'), [masters]);
   const [sectionId, setSectionId] = React.useState(entrySections[0].id);
   const section = React.useMemo(
@@ -143,6 +145,29 @@ export function EntryPage() {
 
   const setField = (key: keyof typeof form, value: string) => setForm((f) => ({ ...f, [key]: value }));
   const clear = () => setForm((f) => ({ ...f, date: new Date().toISOString().slice(0, 10), vendor: '', article: '', variant: '', qty: '', amount: '', details: '' }));
+  const costingAmountForPreparing = React.useMemo(() => {
+    if (section.id !== 'preparing' || !form.article || !form.qty) return '';
+    const latestCosting = [...records].reverse().find((r) => {
+      if (r.type !== 'Costing' || r.article !== form.article) return false;
+      return form.variant ? r.variant === form.variant : true;
+    });
+    if (!latestCosting) return '';
+    const costQty = Number(latestCosting.qty) || 1;
+    const totalCost = Number(latestCosting.amount) || 0;
+    const preparingQty = Number(form.qty) || 0;
+    if (!totalCost || !preparingQty) return '';
+    return String(Math.round((totalCost / costQty) * preparingQty));
+  }, [form.article, form.qty, form.variant, records, section.id]);
+
+  React.useEffect(() => {
+    if (section.id !== 'preparing' || !costingAmountForPreparing) return;
+    setForm((current) => (
+      current.amount === costingAmountForPreparing
+        ? current
+        : { ...current, amount: costingAmountForPreparing }
+    ));
+  }, [costingAmountForPreparing, section.id]);
+
   const changeSection = (value: string) => {
     setSectionId(value);
     setForm((f) => ({
@@ -162,11 +187,26 @@ export function EntryPage() {
       setMsg('Fill fields.');
       return;
     }
-    addRecord({
-      ...form,
-      type: section.recordType,
-      source: section.source,
-    });
+    if (section.id === 'purchase') {
+      addRecord({
+        ...form,
+        type: 'Payable',
+        source: 'Manual Purchase',
+        details: `Purchase payable: ${form.details}`,
+      });
+      addRecord({
+        ...form,
+        type: 'Receivable',
+        source: 'Manual Purchase',
+        details: `Purchase receivable: ${form.details}`,
+      });
+    } else {
+      addRecord({
+        ...form,
+        type: section.recordType,
+        source: section.source,
+      });
+    }
     clear();
     setMsg(`${section.saveLabel} saved`);
   };
@@ -192,18 +232,18 @@ export function EntryPage() {
     }
     if (field === 'article') {
       return (
-        <>
-          <input value={form.article} onChange={(e) => setField('article', e.target.value)} list="articleList" />
-          <datalist id="articleList">{articles.map((a) => <option key={a} value={a} />)}</datalist>
-        </>
+        <select value={form.article} onChange={(e) => setField('article', e.target.value)}>
+          <option value="">Select Article</option>
+          {articles.map((a) => <option key={a}>{a}</option>)}
+        </select>
       );
     }
     if (field === 'variant') {
       return (
-        <>
-          <input value={form.variant} onChange={(e) => setField('variant', e.target.value)} list="variantList" />
-          <datalist id="variantList">{variants.map((v) => <option key={v} value={v} />)}</datalist>
-        </>
+        <select value={form.variant} onChange={(e) => setField('variant', e.target.value)}>
+          <option value="">Select Variant</option>
+          {variantOptions.map((v) => <option key={v}>{v}</option>)}
+        </select>
       );
     }
     if (field === 'qty') return <input type="number" value={form.qty} onChange={(e) => setField('qty', e.target.value)} />;
